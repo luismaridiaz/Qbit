@@ -73,6 +73,22 @@
   #navfab { position:fixed; right:12px; bottom:12px; z-index:5; box-shadow:0 2px 8px #000a; }
   .sem { font-size:.68rem; margin-left:8px; padding:1px 8px; border-radius:99px; background:var(--ghost); vertical-align:middle; font-weight:600; }
   .sem.ok { color:var(--ok); } .sem.bad { color:var(--bad); background:var(--badbg); }
+
+  .sg { border-bottom:1px dotted var(--ac); text-decoration:none; cursor:help; }
+  .sg:focus { outline:2px solid var(--ac); outline-offset:1px; }
+  #sgbtn { position:fixed; top:8px; right:8px; z-index:8; background:var(--card); color:var(--ac); border:1px solid var(--line); border-radius:16px; padding:4px 11px; font-weight:600; font-size:.78rem; min-height:0; margin:0; opacity:.95; }
+  #sgpop { display:none; position:fixed; left:8px; right:8px; bottom:8px; z-index:20; max-width:560px; margin:0 auto; background:var(--card); color:var(--fg); border:1px solid var(--ac); border-radius:14px; padding:12px 14px; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+  #sgpop .sgh { display:flex; justify-content:space-between; align-items:center; font-size:1.1rem; color:var(--ac); }
+  #sgpop .sgd { color:var(--mut); font-size:.85rem; margin:2px 0 6px; }
+  #sgpop p { margin:4px 0 8px; }
+  #sgpop button, #sgsheet button { background:var(--ghost); color:var(--fg); }
+  #sgsheet { display:none; position:fixed; inset:0; z-index:30; background:var(--bg); overflow:auto; padding:14px; max-width:760px; margin:0 auto; }
+  #sgsheet .sgbar { display:flex; justify-content:space-between; align-items:center; font-size:1.1rem; }
+  #sgq { width:100%; margin:10px 0; background:var(--cv); color:var(--fg); border:1px solid var(--line); border-radius:10px; padding:10px; font-size:1rem; }
+  .sgi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:8px 0; }
+  .sgi b { color:var(--ac); font-size:1.05rem; margin-right:8px; }
+  .sgi span { color:var(--mut); font-size:.85rem; }
+  .sgi p { margin:4px 0 0; }
 </style>
 </head>
 <body>
@@ -3529,6 +3545,157 @@ function wire() {
 });
 (window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 2500 }); } : function (f) { setTimeout(f, 300); })(function () { try { testsRun(); } catch (e) { const b = byId('errbox'); b.style.display = 'block'; b.textContent += 'Fallo en testsRun: ' + e.message + '\n'; } });
   try { if (!byId('estado').textContent.startsWith('✓') && !byId('estado').textContent.startsWith('✗')) byId('estado').textContent = 'Paso 3/3: interfaz lista ✓ (el autotest se está ejecutando…)'; } catch (e) { }
+</script>
+<script id="siglas">
+/* DICCIONARIO DE SIGLAS (adaptado de La Realidad) */
+(function () {
+'use strict';
+var SIGLAS = [  ['T1', 'Tiempo de relajación longitudinal', 'En un qubit: tiempo típico en que pierde su energía y cae de |1⟩ a |0⟩. En resonancia magnética: tiempo en que la magnetización recupera su valor de equilibrio; distingue los tejidos.'],
+  ['T2', 'Tiempo de coherencia (relajación transversal)', 'En un qubit: tiempo en que se pierde la fase de una superposición. Siempre T2 ≤ 2·T1. En resonancia magnética: decaimiento de la señal tras el pulso.'],
+  ['TR', 'Tiempo de repetición', 'En resonancia magnética, tiempo entre dos pulsos de excitación sucesivos. Con TR corto mandan las diferencias de T1.'],
+  ['TE', 'Tiempo de eco', 'En resonancia magnética, tiempo hasta leer la señal. Con TE largo mandan las diferencias de T2.'],
+  ['TI', 'Tiempo de inversión', 'En resonancia magnética, tiempo entre el pulso de inversión y la lectura. Permite anular la señal de un tejido concreto.'],
+  ['RM', 'Resonancia magnética', 'Técnica de imagen que usa la precesión de los espines de los protones del agua en un campo magnético.'],
+  ['LCR', 'Líquido cefalorraquídeo', 'Líquido que baña el cerebro y la médula. Tiene T1 y T2 muy largos, por eso se ve oscuro o brillante según la secuencia.'],
+  ['PET', 'Tomografía por emisión de positrones', 'Imagen médica que detecta la pareja de fotones de la aniquilación de un positrón con un electrón. Esos fotones salen entrelazados en polarización.'],
+  ['J-PET', 'Jagiellonian PET', 'Escáner PET de Cracovia, usado también para estudiar el entrelazamiento de los fotones de aniquilación.'],
+  ['CNOT', 'NOT controlado', 'Puerta de dos qubits: invierte el segundo solo si el primero vale 1. Con H genera estados de Bell.'],
+  ['CZ', 'Z controlado', 'Puerta de dos qubits: cambia el signo de la fase solo si ambos valen 1.'],
+  ['GHZ', 'Greenberger–Horne–Zeilinger', 'Estado entrelazado de varios qubits: superposición de «todos 0» y «todos 1».'],
+  ['CHSH', 'Clauser–Horne–Shimony–Holt', 'Desigualdad cuyo máximo con física clásica es 2. Con estados entrelazados se llega a 2√2 ≈ 2,83, lo que descarta variables ocultas locales.'],
+  ['EPR', 'Einstein–Podolsky–Rosen', 'Par de partículas entrelazadas, a partir del artículo de 1935.'],
+  ['ER', 'Einstein–Rosen', 'Puente que une dos lados de un agujero negro eterno. Se relaciona con el entrelazamiento en la conjetura ER=EPR.'],
+  ['SYK', 'Sachdev–Ye–Kitaev', 'Modelo de partículas con interacciones aleatorias de cuatro cuerpos. Se comporta como un agujero negro en una gravedad de dos dimensiones.'],
+  ['TFD', 'Estado doble térmico (Thermofield Double)', 'Estado entrelazado de dos sistemas que, por separado, parecen en equilibrio térmico. Es la base del experimento del gusano.'],
+  ['VQE', 'Algoritmo variacional de autovalores cuánticos', 'Un circuito cuántico prepara un estado de prueba y un ordenador clásico ajusta sus parámetros hasta minimizar la energía.'],
+  ['FCI', 'Interacción de configuraciones completa', 'Resultado exacto de la energía en una base dada. Sirve de referencia para comparar al VQE.'],
+  ['HF', 'Hartree–Fock', 'Método aproximado de química cuántica que trata cada electrón en el campo medio de los demás. Falla al separar moléculas.'],
+  ['DFT', 'Teoría del funcional de la densidad', 'Método clásico muy usado en química para calcular moléculas. Hoy sigue ganando a los ordenadores cuánticos en moléculas pequeñas.'],
+  ['STO-3G', 'Orbitales tipo Slater con 3 gaussianas', 'Base mínima de orbitales. Es muy pobre: sus energías no coinciden con el valor experimental.'],
+  ['BB84', 'Protocolo de Bennett y Brassard (1984)', 'Primer protocolo de distribución cuántica de claves. Un espía deja huella en las medidas.'],
+  ['QKD', 'Distribución cuántica de claves', 'Reparto de claves secretas usando estados cuánticos; detecta a quien escuche. Ya hay productos comerciales.'],
+  ['QFT', 'Transformada cuántica de Fourier', 'Circuito que transforma amplitudes de forma análoga a la transformada de Fourier. Es el núcleo del algoritmo de Shor.'],
+  ['RSA', 'Rivest–Shamir–Adleman', 'Sistema de cifrado de clave pública basado en que factorizar números grandes es difícil. El algoritmo de Shor lo rompería con un ordenador cuántico grande.'],
+  ['AES', 'Estándar de cifrado avanzado', 'Cifrado simétrico muy extendido. Grover solo reduce a la mitad los bits de seguridad, así que AES-256 sigue siendo seguro.'],
+  ['NIST', 'Instituto Nacional de Estándares y Tecnología (EE. UU.)', 'Organismo que normaliza el cifrado, incluida la criptografía poscuántica.'],
+  ['NCSC', 'Centro Nacional de Ciberseguridad (Reino Unido)', 'Organismo que publica recomendaciones de seguridad y análisis del coste real de los ataques cuánticos.'],
+  ['MPS', 'Estado producto de matrices (Matrix Product State)', 'Red de tensores que representa estados con poco entrelazamiento con mucha menos memoria que 2ⁿ amplitudes.'],
+  ['QASM', 'OpenQASM', 'Lenguaje de texto estándar para describir circuitos cuánticos.'],
+  ['POVM', 'Medida valorada en operadores positivos', 'Forma general de describir una medida cuántica, incluidas las que no son proyectivas.']];
+function sgEl(tag, cls, html, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (html != null) { e.innerHTML = html; } if (parent) { parent.appendChild(e); } return e; }
+var SGMAP = {}, SGRE = null;
+function sgInit() {
+  var ks = [], i;
+  for (i = 0; i < SIGLAS.length; i++) { SGMAP[SIGLAS[i][0]] = SIGLAS[i]; ks.push(SIGLAS[i][0]); }
+  ks.sort(function (a, b) { return b.length - a.length; });
+  for (i = 0; i < ks.length; i++) { ks[i] = ks[i].replace(/[\/=.*+?^${}()|[\]\\]/g, '\\$&'); }
+  SGRE = ks.join('|');
+}
+function sgIsW(ch) { return !!ch && /[A-Za-zÀ-ÿΑ-Ωα-ω0-9_]/.test(ch); }
+function sgSkip(n) {
+  while (n && n !== document.body) {
+    if (n.nodeType === 1) {
+      var t = String(n.tagName).toUpperCase();
+      if (t === 'BUTTON' || t === 'SCRIPT' || t === 'STYLE' || t === 'CANVAS' || t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA' || t === 'NAV' || t === 'SVG' || t === 'ABBR' || t === 'A' || t === 'H1') { return true; }
+      if (n.id === 'sgsheet' || n.id === 'sgpop' || n.id === 'sgbtn') { return true; }
+      var c = n.className;
+      if (typeof c === 'string' && /(^|\s)(opt|ep|sg)(\s|$)/.test(c)) { return true; }
+    }
+    n = n.parentNode;
+  }
+  return false;
+}
+function sgWrap(root) {
+  if (!SGRE) { sgInit(); }
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), list = [], n;
+  while ((n = w.nextNode())) { if (n.nodeValue.length > 1 && !sgSkip(n.parentNode)) { list.push(n); } }
+  for (var i = 0; i < list.length; i++) {
+    var tx = list[i].nodeValue, re = new RegExp(SGRE, 'g'), m, last = 0, frag = null;
+    while ((m = re.exec(tx))) {
+      var a = m.index, b = a + m[0].length;
+      if (sgIsW(tx.charAt(a - 1)) || sgIsW(tx.charAt(b))) { re.lastIndex = a + 1; continue; }
+      if (!frag) { frag = document.createDocumentFragment(); }
+      if (a > last) { frag.appendChild(document.createTextNode(tx.slice(last, a))); }
+      var ab = document.createElement('abbr');
+      ab.className = 'sg'; ab.setAttribute('data-sg', m[0]); ab.tabIndex = 0; ab.setAttribute('role', 'button');
+      ab.title = SGMAP[m[0]][1]; ab.textContent = m[0];
+      frag.appendChild(ab); last = b;
+    }
+    if (frag) {
+      if (last < tx.length) { frag.appendChild(document.createTextNode(tx.slice(last))); }
+      list[i].parentNode.replaceChild(frag, list[i]);
+    }
+  }
+}
+var sgTimer = null, sgObs = null, sgPop = null, sgSheet = null;
+function sgRun() {
+  sgTimer = null;
+  var app = document.body;
+  if (sgObs) { sgObs.disconnect(); }
+  try { sgWrap(app); } catch (e) { }
+  if (sgObs) { sgObs.observe(app, { childList: true, subtree: true, characterData: true }); }
+}
+function sgSoon() { if (!sgTimer) { sgTimer = window.setTimeout(sgRun, 120); } }
+function sgClosePop() { if (sgPop) { sgPop.style.display = 'none'; } }
+function sgShow(key) {
+  var d = SGMAP[key];
+  if (!d) { return; }
+  if (!sgPop) {
+    sgPop = sgEl('div', null, null, document.body);
+    sgPop.id = 'sgpop';
+  }
+  sgPop.innerHTML = '<div class="sgh"><b>' + key + '</b><button type="button" id="sgx" aria-label="Cerrar">×</button></div><div class="sgd">' + d[1] + '</div><p>' + d[2] + '</p><button type="button" id="sgmore">Ver el diccionario</button>';
+  sgPop.style.display = 'block';
+  document.getElementById('sgx').addEventListener('click', sgClosePop);
+  document.getElementById('sgmore').addEventListener('click', function () { sgClosePop(); sgOpen(key); });
+}
+function sgList(q) {
+  var h = '', i, d, n = 0, t = q.toLowerCase();
+  for (i = 0; i < SIGLAS.length; i++) {
+    d = SIGLAS[i];
+    if (!t || (d[0] + ' ' + d[1] + ' ' + d[2]).toLowerCase().indexOf(t) >= 0) {
+      h += '<div class="sgi"><b>' + d[0] + '</b><span>' + d[1] + '</span><p>' + d[2] + '</p></div>'; n++;
+    }
+  }
+  return n ? h : '<p class="sgn">Ninguna sigla coincide.</p>';
+}
+function sgOpen(q) {
+  if (!sgSheet) {
+    sgSheet = sgEl('div', null, null, document.body);
+    sgSheet.id = 'sgsheet';
+    sgSheet.innerHTML = '<div class="sgbar"><b>Diccionario de siglas</b><button type="button" id="sgcl" aria-label="Cerrar el diccionario">×</button></div>' +
+      '<input id="sgq" type="search" placeholder="Buscar sigla o palabra" aria-label="Buscar en el diccionario">' +
+      '<div id="sgl"></div>';
+    document.getElementById('sgcl').addEventListener('click', function () { sgSheet.style.display = 'none'; });
+    document.getElementById('sgq').addEventListener('input', function () { document.getElementById('sgl').innerHTML = sgList(this.value); });
+  }
+  var inp = document.getElementById('sgq');
+  inp.value = q || '';
+  document.getElementById('sgl').innerHTML = sgList(q || '');
+  sgSheet.style.display = 'block';
+  document.getElementById('sgl').scrollTop = 0;
+}
+function sgBoot() {
+  var b = sgEl('button', null, 'Siglas', document.body);
+  b.id = 'sgbtn'; b.type = 'button'; b.setAttribute('aria-label', 'Abrir el diccionario de siglas');
+  b.addEventListener('click', function () { sgOpen(''); });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('sg')) { e.preventDefault(); e.stopPropagation(); sgShow(t.getAttribute('data-sg')); return; }
+    if (sgPop && sgPop.style.display === 'block' && !(sgPop.contains && sgPop.contains(t))) { sgClosePop(); }
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && t && t.classList && t.classList.contains('sg')) { e.preventDefault(); sgShow(t.getAttribute('data-sg')); }
+    if (e.key === 'Escape') { sgClosePop(); if (sgSheet) { sgSheet.style.display = 'none'; } }
+  });
+  var app = document.body;
+  if (window.MutationObserver && app) { sgObs = new MutationObserver(sgSoon); }
+  sgRun();
+}
+
+try { sgBoot(); } catch (e) { }
+})();
 </script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
