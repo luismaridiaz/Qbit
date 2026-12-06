@@ -108,7 +108,7 @@
   <p class="small" style="margin:8px 0 2px"><b>Algoritmos y protocolos</b></p>
   <div><a class="chip" href="#sec_4" data-go="4">4 Grover</a><a class="chip" href="#sec_5" data-go="5">5 Muro exponencial</a><a class="chip" href="#sec_6" data-go="6">6 Deutsch-Jozsa</a><a class="chip" href="#sec_7" data-go="7">7 Teletransporte</a><a class="chip" href="#sec_11" data-go="11">11 BB84</a><a class="chip" href="#sec_9" data-go="9">9 VQE H₂</a></div>
   <p class="small" style="margin:8px 0 2px"><b>Ruido, errores y realidad</b></p>
-  <div><a class="chip" href="#sec_13" data-go="13">13 Corrección de errores</a><a class="chip" href="#sec_8" data-go="8">8 Coste medido</a><a class="chip" href="#sec_mapa" data-go="mapa">Mapa honesto</a><a class="chip" href="#sec_16" data-go="16">16 Resonancia magnética</a><a class="chip" href="#sec_17" data-go="17">17 PET</a><a class="chip" href="#sec_18" data-go="18">18 Errores comunes</a><a class="chip" href="#sec_19" data-go="19">19 RSA-2048</a><a class="chip" href="#sec_20" data-go="20">20 QFT</a><a class="chip" href="#sec_21" data-go="21">21 Estabilizadores</a><a class="chip" href="#sec_22" data-go="22">22 Código de superficie</a><a class="chip" href="#sec_23" data-go="23">23 Shor</a><a class="chip" href="#sec_24" data-go="24">24 Medir el ruido</a><a class="chip" href="#sec_25" data-go="25">25 Entrelazamiento</a><a class="chip" href="#sec_26" data-go="26">26 Referencias</a></div>
+  <div><a class="chip" href="#sec_13" data-go="13">13 Corrección de errores</a><a class="chip" href="#sec_8" data-go="8">8 Coste medido</a><a class="chip" href="#sec_mapa" data-go="mapa">Mapa honesto</a><a class="chip" href="#sec_16" data-go="16">16 Resonancia magnética</a><a class="chip" href="#sec_17" data-go="17">17 PET</a><a class="chip" href="#sec_18" data-go="18">18 Errores comunes</a><a class="chip" href="#sec_19" data-go="19">19 RSA-2048</a><a class="chip" href="#sec_20" data-go="20">20 QFT</a><a class="chip" href="#sec_21" data-go="21">21 Estabilizadores</a><a class="chip" href="#sec_22" data-go="22">22 Código de superficie</a><a class="chip" href="#sec_23" data-go="23">23 Shor</a><a class="chip" href="#sec_24" data-go="24">24 Medir el ruido</a><a class="chip" href="#sec_25" data-go="25">25 Entrelazamiento</a><a class="chip" href="#sec_26" data-go="26">26 Referencias</a><a class="chip" href="#sec_27" data-go="27">27 Agujero de gusano</a></div>
   <p class="small" style="margin:8px 0 2px"><b>Taller y verificación</b></p>
   <div><a class="chip" href="#sec_12" data-go="12">12 Constructor</a><a class="chip" href="#sec_14" data-go="14">14 Autotest</a><a class="chip" href="#sec_15" data-go="15">15 Rompe el motor</a></div>
 </nav>
@@ -831,6 +831,21 @@
   <div id="rf_tab" aria-live="polite"><p class="small">Pulsa «Recalcular la tabla» (tarda unos segundos en un móvil).</p></div>
 </div>
 
+<h2>27 · Un «agujero de gusano» en 9 qubits: el experimento de Google y su simulación</h2>
+<details class="vida" open><summary>🌍 En la vida real <span class="tag">experimento real, 9 qubits; interpretación debatida</span></summary>
+<p><b class="k">En palabras sencillas:</b> en 2022 un equipo (Jafferis y colaboradores, con el procesador Sycamore de Google) envió un qubit por un circuito que, según los autores, reproduce el comportamiento de un agujero de gusano atravesable de un modelo de gravedad en dos dimensiones. Se prepara un estado entrelazado entre dos «mitades» (izquierda y derecha) de un sistema de 7 qubits, se mete un qubit por la izquierda, se aplica una pequeña interacción entre ambas mitades y se mira si la información sale por la derecha. El resultado clave es una <b>asimetría de signo</b>: con un signo de la interacción la información pasa y con el contrario casi no.</p>
+<p><b class="k">Qué hay aquí:</b> el Hamiltoniano de 7 Majoranas por lado (cinco términos de cuatro cuerpos, Eq. 3 del artículo), el estado de partida a β = 4 (estado doble térmico), el intercambio que inserta el qubit en −t₀ = −2,8, la interacción e<sup>iμV</sup> con μ = ∓12 y la medida de la <b>información mutua</b> entre el qubit de entrada y el de salida, I(T:P), en bits. El protocolo del Suplemento incluye una traducción a puertas (164 CZ en el procesador); aquí no se simula esa compilación ni el ruido, sino la evolución exacta del protocolo ideal.</p>
+<p><b class="k">Límites, sin adornos:</b> 9 qubits se simulan sin esfuerzo en un portátil (y aquí en tu móvil): el experimento no demuestra ventaja cuántica ni «crea un agujero de gusano» en el espacio. Que la transmisión observada sea una señal gravitatoria y no un efecto genérico del modelo reducido es una lectura discutida: hay comentarios técnicos posteriores (arXiv:2302.07897 y arXiv:2303.15423). Mi simulación es <b>mi versión del protocolo con el estado doble térmico exacto</b>, no una réplica del experimento: reproduce la asimetría de signo y un máximo hacia t₁ ≈ 3–3,5, pero las alturas de las curvas no coinciden con la gráfica del artículo.</p>
+<p class="small"><b class="k">Fuentes:</b> <a href="https://doi.org/10.1038/s41586-022-05424-3" target="_blank" rel="noopener">Jafferis et al., «Traversable wormhole dynamics on a quantum processor», Nature 612, 51 (2022), con Suplemento</a> · crítica de Kobrin, Schuster y Yao (arXiv:2302.07897: el hamiltoniano aprendido no termaliza y la señal solo se parece al modelo SYK para los operadores del entrenamiento) y réplica de Jafferis et al. (arXiv:2303.15423: sus objeciones afectan a escenarios fuera del protocolo realizado) · La misma idea, con su veredicto E/M/H/S, está como experimento «¿Qué es un agujero de gusano en el laboratorio?» en la app La Realidad.</p></details>
+<div class="card">
+  <label class="small">|μ| (intensidad de la interacción): <b id="wh_muv">12</b><input type="range" id="wh_mu" aria-label="Intensidad de la interacción mu en valor absoluto" min="0" max="15" step="1" value="12" data-input="whRun()"></label>
+  <label class="small">β (inverso de la temperatura del estado de partida): <b id="wh_bv">4</b><input type="range" id="wh_b" aria-label="Beta del estado doble térmico" min="1" max="6" step="0.5" value="4" data-input="whRun()"></label>
+  <label class="small">−t₀ (instante en que entra el qubit): <b id="wh_t0v">2.8</b><input type="range" id="wh_t0" aria-label="Tiempo de inserción" min="0" max="4" step="0.2" value="2.8" data-input="whRun()"></label>
+  <div class="row"><button data-click="whRun()">Recalcular</button><button class="alt" data-click="whOverlap()">¿El estado de partida es el fundamental? (ν = 0,3)</button></div>
+  <canvas id="wh_cv" width="340" height="190" style="width:100%;max-width:340px" role="img" aria-label="Información mutua en bits entre el qubit de entrada y el de salida frente al tiempo t1, con la interacción de signo transmisor y con la de signo contrario; los valores están en el texto de abajo"></canvas>
+  <div class="mono" id="wh_out" aria-live="polite"></div>
+</div>
+
 <script id="engine">
 // ================= MOTOR (sin DOM) =================
 // Índice: mk/clone/g1/cnot/multiZ/probs = vector de estado y puertas (qubit 0 = bit más significativo) ·
@@ -1496,16 +1511,109 @@ function telFid(s, r, a, phi) {   // fidelidad de q2 con ψ, con q0 q1 colapsado
   return or * or + oi * oi;
 }
 
+// ---- Agujero de gusano de 9 qubits (Jafferis et al. 2022, Nature 612, 51; Suplemento) ----
+// 7 qubits alojan 14 fermiones de Majorana (7 «izquierda» + 7 «derecha», Jordan–Wigner), más Q (el qubit que se teletransporta) y P (su pareja de Bell).
+// Estado de 9 qubits: índice = x·4 + Q·2 + P, con x de 7 bits (qubit 0 = bit más significativo, como en el resto del motor).
+const WH_COEF = [[[1, 2, 4, 5], -0.36], [[1, 3, 4, 7], 0.19], [[1, 3, 5, 6], -0.71], [[2, 3, 4, 6], 0.22], [[2, 3, 5, 7], 0.49]];   // Hamiltoniano SYK de 4 cuerpos con N = 7 (Eq. 3)
+const WH_KL = { 1: [1, 'X'], 2: [1, 'Y'], 3: [5, 'X'], 4: [2, 'X'], 5: [4, 'X'], 6: [3, 'X'], 7: [6, 'X'] };
+const WH_KR = { 1: [0, 'X'], 2: [0, 'Y'], 3: [5, 'Y'], 4: [2, 'Y'], 5: [4, 'Y'], 6: [3, 'Y'], 7: [6, 'Y'] };
+const whNew = () => ({ re: new Float64Array(512), im: new Float64Array(512) });
+const whCopy = s => ({ re: Float64Array.from(s.re), im: Float64Array.from(s.im) });
+function whPop(x) { let c = 0; while (x) { c ^= x & 1; x >>= 1; } return c; }
+function whMaj(side, j, s) {   // ψ^j (L o R) · s, con el factor 1/√2 del Suplemento
+  const kk = (side === 'L' ? WH_KL : WH_KR)[j], k = kk[0], isY = kk[1] === 'Y', o = whNew(), fb = 1 << (6 - k);
+  for (let i = 0; i < 512; i++) {
+    const x = i >> 2, sg = whPop(x >> (7 - k)) ? -SQ : SQ, b = (x >> (6 - k)) & 1, i2 = ((x ^ fb) << 2) | (i & 3);
+    let ar = s.re[i] * sg, ai = s.im[i] * sg;
+    if (isY) { if (b === 0) { const t = ar; ar = -ai; ai = t; } else { const t = ar; ar = ai; ai = -t; } }   // Y|0⟩ = i|1⟩, Y|1⟩ = −i|0⟩
+    o.re[i2] = ar; o.im[i2] = ai;
+  }
+  return o;
+}
+function whAdd(a, b, cr, ci) { for (let i = 0; i < 512; i++) { a.re[i] += cr * b.re[i] - ci * b.im[i]; a.im[i] += cr * b.im[i] + ci * b.re[i]; } }
+let WH_TERMS = null;
+function whTerms() {   // cada término c·ψψψψ es una cadena de Pauli: lleva |i⟩ a |i XOR flip⟩ con una fase fija; se calcula una vez con un vector de unos
+  if (WH_TERMS) return WH_TERMS;
+  const one = whNew(); one.re.fill(1); WH_TERMS = { L: [], R: [] };
+  for (const side of ['L', 'R']) for (const t of WH_COEF) {
+    let v = one, flip = 0; for (let m = 3; m >= 0; m--) { v = whMaj(side, t[0][m], v); flip ^= 1 << (6 - (side === 'L' ? WH_KL : WH_KR)[t[0][m]][0]); }
+    const cr = new Float64Array(512), ci = new Float64Array(512), f4 = flip << 2;
+    for (let i = 0; i < 512; i++) { cr[i] = t[1] * v.re[i ^ f4]; ci[i] = t[1] * v.im[i ^ f4]; }
+    WH_TERMS[side].push({ f4, cr, ci });
+  }
+  return WH_TERMS;
+}
+function whH(s, sides) {   // (H_L y/o H_R) · s
+  const out = whNew(), T = whTerms();
+  for (const side of sides) for (const t of T[side]) for (let i = 0; i < 512; i++) { const k = i ^ t.f4, a = s.re[i], b = s.im[i]; out.re[k] += t.cr[i] * a - t.ci[i] * b; out.im[k] += t.cr[i] * b + t.ci[i] * a; }
+  return out;
+}
+function whDot(a, b) { let r = 0, im = 0; for (let i = 0; i < 512; i++) { r += a.re[i] * b.re[i] + a.im[i] * b.im[i]; im += a.re[i] * b.im[i] - a.im[i] * b.re[i]; } return [r, im]; }   // ⟨a|b⟩
+const whNorm = s => Math.sqrt(whDot(s, s)[0]);
+function whEvolve(s, t) {   // e^(−i(H_L+H_R)t)·s por serie de Taylor en pasos de |t| ≤ 0,5 (‖H‖ < 1, error ≪ 1e-12)
+  if (t === 0) return whCopy(s);
+  const steps = Math.max(1, Math.ceil(Math.abs(t) / 0.5)), dt = t / steps; let v = whCopy(s);
+  for (let k = 0; k < steps; k++) { let term = v; const acc = whCopy(v); for (let n = 1; n <= 16; n++) { term = whH(term, ['L', 'R']); const f = dt / n; const nt = whNew(); whAdd(nt, term, 0, -f); term = nt; whAdd(acc, term, 1, 0); } v = acc; }
+  return v;
+}
+function whTcol(s, j) { const a = whMaj('R', j, s), b = whMaj('L', j, a), o = whNew(); whAdd(o, b, 0, 1); return o; }   // T_j = i ψ_L^j ψ_R^j (autovalores ±1/2)
+function whInfinite() {   // |I⟩: estado con (ψ_L^j + i ψ_R^j)|I⟩ = 0, es decir T_j|I⟩ = −½|I⟩ para los 7 j (temperatura infinita)
+  let s = whNew(); for (let x = 0; x < 128; x++) { s.re[x * 4] = 1 + 0.37 * Math.sin(1.7 * x + 0.3); s.im[x * 4] = 0.21 * Math.cos(2.3 * x + 1.1); }
+  for (let j = 1; j <= 7; j++) { const t = whTcol(s, j), o = whNew(); whAdd(o, s, 0.5, 0); whAdd(o, t, -1, 0); s = o; }   // proyector (1 − 2T_j)/2
+  const n = whNorm(s); for (let i = 0; i < 512; i++) { s.re[i] /= n; s.im[i] /= n; } return s;
+}
+function whTFD(beta) {   // |TFD⟩ = e^(−β H_L/2)|I⟩ normalizado, con (Q,P) = |00⟩
+  let v = whInfinite(); const half = beta / 2, steps = Math.max(1, Math.ceil(half / 0.5)), dt = half / steps;
+  for (let k = 0; k < steps; k++) { let term = v; const acc = whCopy(v); for (let n = 1; n <= 16; n++) { term = whH(term, ['L']); const f = -dt / n, nt = whNew(); whAdd(nt, term, f, 0); term = nt; whAdd(acc, term, 1, 0); } v = acc; }
+  const n = whNorm(v); for (let i = 0; i < 512; i++) { v.re[i] /= n; v.im[i] /= n; } return v;
+}
+function whBell(s) { const o = whNew(); for (let x = 0; x < 128; x++) { o.re[x * 4] = s.re[x * 4] * SQ; o.im[x * 4] = s.im[x * 4] * SQ; o.re[x * 4 + 3] = s.re[x * 4] * SQ; o.im[x * 4 + 3] = s.im[x * 4] * SQ; } return o; }   // (Q,P) = (|00⟩ + |11⟩)/√2
+function whSwap(s) {   // intercambio de los qubits 1 y Q con signo −1 cuando el qubit 0 vale 1 (S19–S21 del Suplemento)
+  const o = whCopy(s);
+  for (let i = 0; i < 512; i++) { const b = (i >> 7) & 1, c = (i >> 1) & 1; if (b !== c) { const a = (i >> 8) & 1, j = i ^ 130, sg = a ? -1 : 1; o.re[i] = sg * s.re[j]; o.im[i] = sg * s.im[j]; } }
+  return o;
+}
+function whV(s, mu) {   // e^(iμV) con V = (1/28)·Σ T_j (los 7 T_j conmutan; cada exp(iαT) = cos(α/2) + 2i·sen(α/2)·T con α = μ/28)
+  let v = s; const c = Math.cos(mu / 56), sn = Math.sin(mu / 56);
+  for (let j = 1; j <= 7; j++) { const t = whTcol(v, j), o = whNew(); whAdd(o, v, c, 0); whAdd(o, t, 0, 2 * sn); v = o; }
+  return v;
+}
+function whEntBits(re, im) { const e = eigsHerm(re, im); let S = 0; for (const x of e) if (x > 1e-12) S -= x * Math.log2(x); return S; }
+function whIPT(s) {   // información mutua I(T:P) = S(T) + S(P) − S(T,P), en bits; T = qubit 0 del SYK, P = último qubit
+  const re = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], im = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+  for (let r = 0; r < 128; r++) { const q = (r & 1), hi = r >> 1;   // r = (x bajo 6 bits)·2 + Q
+    const idx = [0, 1, 2, 3].map(u => ((u >> 1) << 8) | (hi << 2) | (q << 1) | (u & 1));
+    for (let u = 0; u < 4; u++) for (let w = 0; w < 4; w++) { const a = idx[u], b = idx[w]; re[u][w] += s.re[a] * s.re[b] + s.im[a] * s.im[b]; im[u][w] += s.im[a] * s.re[b] - s.re[a] * s.im[b]; } }
+  const rT = [[re[0][0] + re[1][1], re[0][2] + re[1][3]], [re[2][0] + re[3][1], re[2][2] + re[3][3]]], iT = [[0, im[0][2] + im[1][3]], [im[2][0] + im[3][1], 0]];
+  const rP = [[re[0][0] + re[2][2], re[0][1] + re[2][3]], [re[1][0] + re[3][2], re[1][1] + re[3][3]]], iP = [[0, im[0][1] + im[2][3]], [im[1][0] + im[3][2], 0]];
+  return whEntBits(rT, iT) + whEntBits(rP, iP) - whEntBits(re, im);
+}
+function whProto(mu, t0, beta, t1s) {   // protocolo: TFD ⊗ Bell → e^{−iHt0} → intercambio → e^{+iHt0} → e^{iμV} → e^{−iHt1}; devuelve I(T:P) en cada t1 (ascendente)
+  let s = whBell(whTFD(beta)); s = whEvolve(s, -t0); s = whSwap(s); s = whEvolve(s, t0); s = whV(s, mu);
+  const out = []; let tp = 0;
+  for (const t1 of t1s) { if (t1 > tp) { s = whEvolve(s, t1 - tp); tp = t1; } out.push(whIPT(s)); }
+  return out;
+}
+function whHt(s, nu) {   // H̃ = H_L + H_R + ν·Σ T_j  (= H_L + H_R + ν·q·N·V del Suplemento, con q·N = 28)
+  const o = whH(s, ['L', 'R']); for (let j = 1; j <= 7; j++) whAdd(o, whTcol(s, j), nu, 0); return o;
+}
+function whGround(nu, tau, seed) {   // estado fundamental de H̃ por evolución en tiempo imaginario (se parte de un vector pseudoaleatorio, con (Q,P) = |00⟩)
+  const r = rng(seed || 5); let v = whNew(); for (let x = 0; x < 128; x++) { v.re[x * 4] = r() - 0.5; v.im[x * 4] = r() - 0.5; }
+  const steps = Math.ceil(tau / 0.5), dt = tau / steps;
+  for (let k = 0; k < steps; k++) { let term = v; const acc = whCopy(v); for (let n = 1; n <= 18; n++) { term = whHt(term, nu); const f = -dt / n, nt = whNew(); whAdd(nt, term, f, 0); term = nt; whAdd(acc, term, 1, 0); } const nn = whNorm(acc); for (let i = 0; i < 512; i++) { acc.re[i] /= nn; acc.im[i] /= nn; } v = acc; }
+  return v;
+}
+
 // ---- Mapa prueba → sección (semáforo) y pruebas de mutación ----
 const SECS = [['s1', '1', 'Qubit'], ['s2', '2', 'Bell'], ['s3', '3', 'CHSH'], ['s3b', '3b', 'Ruido T1/T2'], ['s3c', '3c', 'Juego CHSH'], ['s3d', '3d', 'Laguna de detección'], ['s4', '4', 'Grover'], ['s5', '5', 'Memoria'], ['s6', '6', 'Deutsch-Jozsa'], ['s7', '7', 'Teletransporte'],
-  ['s8', '8', 'GHZ'], ['s9', '9', 'VQE'], ['s10', '10', 'Interferencia'], ['s11', '11', 'BB84'], ['s12', '12', 'Constructor'], ['s13', '13', 'Corrección'], ['s16', '16', 'Resonancia'], ['s17', '17', 'PET'], ['s18', '18', 'Errores comunes'], ['s19', '19', 'RSA-2048'], ['s20', '20', 'QFT'], ['s21', '21', 'Estabilizadores'], ['s22', '22', 'Superficie'], ['s23', '23', 'Shor'], ['s24', '24', 'Benchmarking'], ['s25', '25', 'Entrelazamiento'], ['s26', '26', 'Referencias']];
+  ['s8', '8', 'GHZ'], ['s9', '9', 'VQE'], ['s10', '10', 'Interferencia'], ['s11', '11', 'BB84'], ['s12', '12', 'Constructor'], ['s13', '13', 'Corrección'], ['s16', '16', 'Resonancia'], ['s17', '17', 'PET'], ['s18', '18', 'Errores comunes'], ['s19', '19', 'RSA-2048'], ['s20', '20', 'QFT'], ['s21', '21', 'Estabilizadores'], ['s22', '22', 'Superficie'], ['s23', '23', 'Shor'], ['s24', '24', 'Benchmarking'], ['s25', '25', 'Entrelazamiento'], ['s26', '26', 'Referencias'], ['s27', '27', 'Agujero de gusano']];
 const SEC_RE = [['s1', /^(H·H|Norma conservada|Bloch|Hola mundo)/], ['s2', /^(Bell:|Concurrencia|H solo en q0)/], ['s3', /^(CHSH Bell|Umbral de ruido|Barrido)/], ['s3c', /^(Juego CHSH|Plano de medida)/], ['s3d', /^Laguna de detección/],
   ['s3b', /^(Matriz de densidad|Canales|Jacobi|Horodecki|Depolarizante|Desfase|Relajación|Tiempo crítico|Decaimiento)/], ['s4', /^(Grover|El oráculo no cambia|Curva de Grover)/], ['s5', /^Memoria/], ['s6', /^Deutsch/],
-  ['s7', /^Teletransporte/], ['s8', /^GHZ/], ['s9', /^(Hamiltoniano|Energías|H₂|VQE|Disociación)/], ['s10', /^Interferencia:/], ['s11', /^BB84/], ['s12', /^(Constructor|OpenQASM|Tabla de amplitudes|Retos)/], ['s13', /^Código de 3 qubits/], ['s16', /^RM:/], ['s17', /^PET:/], ['s18', /^Errores comunes:/], ['s19', /^RSA-2048:/], ['s20', /^QFT:/], ['s21', /^Estabilizadores:/], ['s22', /^(Repetición:|Superficie:)/], ['s23', /^Shor:/], ['s24', /^(Benchmarking:|Tomografía:)/], ['s25', /^Entrelazamiento:/], ['s26', /^Referencias:/]];
+  ['s7', /^Teletransporte/], ['s8', /^GHZ/], ['s9', /^(Hamiltoniano|Energías|H₂|VQE|Disociación)/], ['s10', /^Interferencia:/], ['s11', /^BB84/], ['s12', /^(Constructor|OpenQASM|Tabla de amplitudes|Retos)/], ['s13', /^Código de 3 qubits/], ['s16', /^RM:/], ['s17', /^PET:/], ['s18', /^Errores comunes:/], ['s19', /^RSA-2048:/], ['s20', /^QFT:/], ['s21', /^Estabilizadores:/], ['s22', /^(Repetición:|Superficie:)/], ['s23', /^Shor:/], ['s24', /^(Benchmarking:|Tomografía:)/], ['s25', /^Entrelazamiento:/], ['s26', /^Referencias:/], ['s27', /^Agujero de gusano:/]];
 function semOf(name) { for (const [id, re] of SEC_RE) if (re.test(name)) return id; return null; }
 let _ORIG = null;
-function mutOrig() { if (!_ORIG) _ORIG = { X: G.X, Z: G.Z, S: G.S, T: G.T, H: G.H, Rz: G.Rz, cnot, multiZ, negateAll, applyErr, gameWin, lossSAnalytic, validateOps, rotX, rmSignal, irMz, randomsRate, poissonDraw, coinStep, retoFid, noiseParams, rsaCompare, cphase, h2RefGap, tabCnot, scMatch, shorPost, rbFit, rbSeq, tomo1, negPure, pageBits, mk, thermalExcited }; return _ORIG; }
-function mutRestore() { const o = mutOrig(); G.X = o.X; G.Z = o.Z; G.S = o.S; G.T = o.T; G.H = o.H; G.Rz = o.Rz; cnot = o.cnot; multiZ = o.multiZ; negateAll = o.negateAll; applyErr = o.applyErr; gameWin = o.gameWin; lossSAnalytic = o.lossSAnalytic; validateOps = o.validateOps; rotX = o.rotX; rmSignal = o.rmSignal; irMz = o.irMz; randomsRate = o.randomsRate; poissonDraw = o.poissonDraw; coinStep = o.coinStep; retoFid = o.retoFid; noiseParams = o.noiseParams; rsaCompare = o.rsaCompare; cphase = o.cphase; h2RefGap = o.h2RefGap; tabCnot = o.tabCnot; scMatch = o.scMatch; shorPost = o.shorPost; rbFit = o.rbFit; rbSeq = o.rbSeq; tomo1 = o.tomo1; negPure = o.negPure; pageBits = o.pageBits; mk = o.mk; thermalExcited = o.thermalExcited; SPY_SIGN[3] = -1; }
+function mutOrig() { if (!_ORIG) _ORIG = { X: G.X, Z: G.Z, S: G.S, T: G.T, H: G.H, Rz: G.Rz, cnot, multiZ, negateAll, applyErr, gameWin, lossSAnalytic, validateOps, rotX, rmSignal, irMz, randomsRate, poissonDraw, coinStep, retoFid, noiseParams, rsaCompare, cphase, h2RefGap, tabCnot, scMatch, shorPost, rbFit, rbSeq, tomo1, negPure, pageBits, mk, thermalExcited, whSwap, whV }; return _ORIG; }
+function mutRestore() { const o = mutOrig(); G.X = o.X; G.Z = o.Z; G.S = o.S; G.T = o.T; G.H = o.H; G.Rz = o.Rz; cnot = o.cnot; multiZ = o.multiZ; negateAll = o.negateAll; applyErr = o.applyErr; gameWin = o.gameWin; lossSAnalytic = o.lossSAnalytic; validateOps = o.validateOps; rotX = o.rotX; rmSignal = o.rmSignal; irMz = o.irMz; randomsRate = o.randomsRate; poissonDraw = o.poissonDraw; coinStep = o.coinStep; retoFid = o.retoFid; noiseParams = o.noiseParams; rsaCompare = o.rsaCompare; cphase = o.cphase; h2RefGap = o.h2RefGap; tabCnot = o.tabCnot; scMatch = o.scMatch; shorPost = o.shorPost; rbFit = o.rbFit; rbSeq = o.rbSeq; tomo1 = o.tomo1; negPure = o.negPure; pageBits = o.pageBits; mk = o.mk; thermalExcited = o.thermalExcited; whSwap = o.whSwap; whV = o.whV; SPY_SIGN[3] = -1; }
 const MUTANTS = [
   { n: 'X no hace nada', d: 'G.X = identidad', f() { G.X = [[C(1), C(0)], [C(0), C(1)]]; } },
   { n: 'Z no hace nada', d: 'G.Z = identidad', f() { G.Z = [[C(1), C(0)], [C(0), C(1)]]; } },
@@ -1541,6 +1649,8 @@ const MUTANTS = [
   { n: 'Hola mundo: la moneda también interfiere', d: 'coinStep aplica la matriz de Hadamard a las probabilidades: la «moneda» vuelve a 0 como un qubit', f() { coinStep = (p, op) => op === 'X' ? [p[1], p[0]] : [(p[0] + p[1]) * Math.SQRT1_2, (p[0] - p[1]) * Math.SQRT1_2]; } },
   { n: 'Retos: se comprueban solo las probabilidades', d: 'retoFid ignora las fases: (|0⟩+|1⟩)/√2 y (|0⟩−|1⟩)/√2 pasarían por iguales', f() { retoFid = (n, ops, tgt) => { const s = runCircuit(n, ops); let a = 0; for (let i = 0; i < tgt.length; i++) a += Math.sqrt(s.re[i] * s.re[i] + s.im[i] * s.im[i]) * Math.hypot(tgt[i][0], tgt[i][1]); return a * a; }; } },
   { n: 'Población térmica con el signo del exponente cambiado', d: 'P = 1/(1 + e^(−hf/kT)): a temperatura ambiente daría ≈ 0,5 pero al enfriar subiría a 1 (el qubit arrancaría en |1⟩)', f() { thermalExcited = (fGHz, TK) => TK > 0 ? 1 / (1 + Math.exp(-hfOverK(fGHz) / TK)) : 0; } },
+  { n: 'Agujero de gusano: el intercambio pierde el signo del fermión', d: 'whSwap intercambia los qubits sin el −1 cuando el qubit 0 vale 1: deja de ser el SWAP fermiónico del Suplemento', f() { whSwap = s => { const o = whCopy(s); for (let i = 0; i < 512; i++) { const b = (i >> 7) & 1, c = (i >> 1) & 1; if (b !== c) { const j = i ^ 130; o.re[i] = s.re[j]; o.im[i] = s.im[j]; } } return o; }; } },
+  { n: 'Agujero de gusano: la interacción usa el ángulo entero', d: 'whV aplica cos(μ/28) y sen(μ/28) en vez de la mitad del ángulo: e^(iμV) deja de ser unitaria', f() { whV = (s, mu) => { let v = s; const c = Math.cos(mu / 28), sn = Math.sin(mu / 28); for (let j = 1; j <= 7; j++) { const t = whTcol(v, j), o = whNew(); whAdd(o, v, c, 0); whAdd(o, t, 0, 2 * sn); v = o; } return v; }; } },
   { n: 'mk sin límite de qubits', d: 'quita la comprobación n ≤ 30: con n = 32, 1 << n vale 1 y el vector sale de una sola amplitud', f() { mk = function (n) { const N = 1 << n; const re = new Float64Array(N), im = new Float64Array(N); re[0] = 1; return { n, re, im }; }; } }
 ];
 function mutOne(i, fast) {   // aplica el mutante i, ejecuta todas las pruebas, restaura siempre
@@ -2317,6 +2427,30 @@ function runTestsCore(R, stop) {
   { const rows = refBattery(); for (const r of rows) T('Referencias: ' + r.claim, r.ok, r.val + ' · literatura: ' + r.lit + ' · ' + r.ref);
     T('Referencias: la batería tiene 11 filas, cada una con enlace https a una fuente', rows.length === 11 && rows.every(r => /^https?:\/\//.test(r.url)), rows.length + ' filas'); }
   } catch (e) { T('EXCEPCIÓN en la prueba nº 86: ' + String(e && e.message || e), false, String(e && e.stack || '').slice(0, 220)); }
+  try {
+  { const r = rng(7), rv = () => { const v = whNew(); for (let x = 0; x < 128; x++) { v.re[x * 4] = r() - .5; v.im[x * 4] = r() - .5; } const n = whNorm(v); for (let i = 0; i < 512; i++) { v.re[i] /= n; v.im[i] /= n; } return v; };
+    const v = rv(); let md = 0;
+    for (const a of ['L', 'R']) for (const b of ['L', 'R']) for (let j = 1; j <= 7; j++) for (let k = 1; k <= 7; k++) { const x = whMaj(b, k, whMaj(a, j, v)), y = whMaj(a, j, whMaj(b, k, v)), d = whNew(); whAdd(d, x, 1, 0); whAdd(d, y, 1, 0); if (a === b && j === k) whAdd(d, v, -1, 0); md = Math.max(md, whNorm(d)); }
+    T('Agujero de gusano: los 14 fermiones de Majorana cumplen {ψᵢ, ψⱼ} = δᵢⱼ (anticonmutador de los 196 pares aplicado a un estado al azar de 7 qubits, con ψ² = 1/2)', md < 1e-12, `error máx ${md.toExponential(1)}`); }
+  { const r = rng(9), rv = () => { const v = whNew(); for (let i = 0; i < 512; i++) { v.re[i] = r() - .5; v.im[i] = r() - .5; } return v; }, u = rv(), w = rv(); let md = 0;
+    for (const sd of [['L'], ['R']]) { const a = whDot(u, whH(w, sd)), b = whDot(w, whH(u, sd)); md = Math.max(md, Math.hypot(a[0] - b[0], a[1] + b[1])); }
+    const a = whDot(u, whTcol(w, 3)), b = whDot(w, whTcol(u, 3)); md = Math.max(md, Math.hypot(a[0] - b[0], a[1] + b[1]));
+    T('Agujero de gusano: H_L, H_R y los T_j del acoplamiento V son hermíticos (⟨u|Hw⟩ = ⟨w|Hu⟩*, error < 1e-12 con vectores al azar de 9 qubits)', md < 1e-12, `error máx ${md.toExponential(1)}`); }
+  { const I = whInfinite(); let md = 0; for (let j = 1; j <= 7; j++) { const d = whNew(); whAdd(d, whMaj('L', j, I), 1, 0); whAdd(d, whMaj('R', j, I), 0, 1); md = Math.max(md, whNorm(d)); }
+    const F = whTFD(4), d = whNew(); whAdd(d, whH(F, ['L']), 1, 0); whAdd(d, whH(F, ['R']), -1, 0); const st = whNorm(d), pl = whNew(); whAdd(pl, whH(F, ['L']), 1, 0); whAdd(pl, whH(F, ['R']), 1, 0);
+    T('Agujero de gusano: |I⟩ cumple (ψᴸ + iψᴿ)|I⟩ = 0 para los 7 pares; el estado doble térmico es estacionario bajo H_L − H_R y no bajo H_L + H_R, y está normalizado', md < 1e-12 && st < 1e-12 && whNorm(pl) > 0.1 && near(whNorm(F), 1, 1e-12), `‖(ψᴸ+iψᴿ)I‖ ${md.toExponential(1)} · ‖(H_L−H_R)TFD‖ ${st.toExponential(1)} · ‖(H_L+H_R)TFD‖ ${whNorm(pl).toFixed(3)}`); }
+  { const r = rng(11), v = whNew(); for (let i = 0; i < 512; i++) { v.re[i] = r() - .5; v.im[i] = r() - .5; } const n = whNorm(v); for (let i = 0; i < 512; i++) { v.re[i] /= n; v.im[i] /= n; }
+    const a = whNorm(whV(v, -12)), b = whNorm(whEvolve(v, 3.3)), back = whEvolve(whEvolve(v, 3.3), -3.3), d = whNew(); whAdd(d, back, 1, 0); whAdd(d, v, -1, 0);
+    T('Agujero de gusano: e^(iμV) (μ = −12) y la evolución e^(−iHt) (t = 3,3) conservan la norma y la evolución es reversible (error < 1e-10)', Math.abs(a - 1) < 1e-12 && Math.abs(b - 1) < 1e-10 && whNorm(d) < 1e-10, `|‖·‖−1| ${Math.abs(a - 1).toExponential(1)} y ${Math.abs(b - 1).toExponential(1)} · ida y vuelta ${whNorm(d).toExponential(1)}`); }
+  { const g = [2, 3, 3.5], m = whProto(-12, 2.8, 4, g), p = whProto(12, 2.8, 4, g), refM = [0.328, 0.408, 0.404], refP = [0.137, 0.089, 0.064];
+    let md = 0; for (let k = 0; k < 3; k++) md = Math.max(md, Math.abs(m[k] - refM[k]), Math.abs(p[k] - refP[k]));
+    T('Agujero de gusano: I(T:P) con β = 4, −t₀ = −2,8 y μ = ∓12 coincide (error < 0,002 bits) con una implementación independiente en numpy/scipy (diagonalización exacta) en t₁ = 2, 3 y 3,5', md < 0.002, `μ=−12: ${m.map(x => x.toFixed(3)).join(' · ')} · μ=+12: ${p.map(x => x.toFixed(3)).join(' · ')} · error máx ${md.toFixed(4)}`); }
+  { const g = []; for (let k = 0; k <= 40; k++) g.push(k / 4); const m = whProto(-12, 2.8, 4, g), p = whProto(12, 2.8, 4, g), z = whProto(0, 2.8, 4, g);
+    const mx = a => a.reduce((q, x, i) => x > a[q] ? i : q, 0), im = mx(m), tm = g[im], ok = m[im] > 0.35 && tm >= 3 && tm <= 3.75 && m[im] > 3 * p[im] && Math.max(...p) < 0.25 && m[im] > 2 * Math.max(...z.slice(8));
+    T('Agujero de gusano: con el signo transmisor el máximo de I(T:P) (≈ 0,4 bits) cae en t₁ ≈ 3–3,75 y supera más de 3 veces al del signo contrario y más de 2 veces al de μ = 0 (t₁ ≥ 2)', ok, `μ=−12: máx ${m[im].toFixed(3)} en t₁ = ${tm} · μ=+12 en ese t₁: ${p[im].toFixed(3)} · μ=0 (t₁ ≥ 2) máx ${Math.max(0, ...z.slice(8)).toFixed(3)}`); }
+  { const F = whTFD(4), g = whGround(0.3, 25, 5), H = whHt(g, 0.3), E = whDot(g, H)[0], res = whNew(); whAdd(res, H, 1, 0); whAdd(res, g, -E, 0); const o = whDot(F, g), ov = o[0] * o[0] + o[1] * o[1];
+    T('Agujero de gusano: el estado doble térmico (β = 4) coincide en más del 99 % con el estado fundamental de H_L + H_R + ν·ΣT_j con ν = 0,3, calculado por evolución en tiempo imaginario (residuo ‖(H − E)ψ‖ < 1e-3)', ov > 0.99 && ov < 0.9925 && whNorm(res) < 1e-3, `solapamiento ${(ov * 100).toFixed(2)} % · E = ${E.toFixed(4)} · residuo ${whNorm(res).toExponential(1)}`); }
+  } catch (e) { T('EXCEPCIÓN en la prueba nº 87: ' + String(e && e.message || e), false, String(e && e.stack || '').slice(0, 220)); }
 }
 try { document.getElementById('estado').textContent = 'Paso 2/3: motor cargado, preparando la interfaz…'; } catch (e) { }
 if (typeof module !== 'undefined') module.exports = { runTests };
@@ -2989,7 +3123,7 @@ function testsRun() {
         byId('c_n').value = sv.sel; byId('c_f').value = sv.f; CB.n = sv.n; CB.ops = sv.ops; CB.view = sv.view; GM = sv.gm; byId('c_nout').textContent = ''; byId('gm_all').textContent = ''; byId('pl_out').textContent = ''; byId('d_eta').value = '0.9'; byId('lp_out').textContent = ''; try { cbFill(); cbRender(); gmRender(); lossRun(); spyRun(); } catch (e) { }
         R.push({ name: 'Interfaz: errores de puerta, juego CHSH con contadores por par, plano de medida, gráfica de decaimiento y laguna de detección producen salida sin errores', ok: okG, detail: okG ? '8 paneles comprobados' : detG }); }
       { let okN = true, detN = ''; const prev = Array.from(document.querySelectorAll('section.sec')).map(s => s.classList.contains('open')), tabPrev = Array.from(document.querySelectorAll('.tabp')).findIndex(x => x.classList.contains('on'));
-        try { const secs = document.querySelectorAll('section.sec'); if (secs.length !== 27) { okN = false; detN += 'secciones ' + secs.length + '; '; }
+        try { const secs = document.querySelectorAll('section.sec'); if (secs.length !== 28) { okN = false; detN += 'secciones ' + secs.length + '; '; }
           document.querySelectorAll('#nav a[data-go]').forEach(a => { if (!byId('sec_' + a.getAttribute('data-go'))) { okN = false; detN += 'enlace roto ' + a.getAttribute('data-go') + '; '; } });
           ROUTA.forEach(r => { if (!byId('sec_' + r[0])) { okN = false; detN += 'ruta ' + r[0] + '; '; } });
           navAll(0); if (document.querySelectorAll('section.sec.open').length) { okN = false; detN += 'cerrar todo; '; } secOpen('5', false); if (!byId('sec_5').classList.contains('open') || byId('sec_5').querySelector('.sechead').getAttribute('aria-expanded') !== 'true') { okN = false; detN += 'abrir; '; }
@@ -2998,7 +3132,7 @@ function testsRun() {
           const hh = document.querySelectorAll('h3.sub'); if (hh.length !== 3) { okN = false; detN += 'subtítulos ' + hh.length + '; '; }
         } catch (e) { okN = false; detN += String(e && e.message || e); }
         document.querySelectorAll('section.sec').forEach((s, k) => secSet(s, prev[k])); tabSel('chsh', Math.max(0, tabPrev));
-        R.push({ name: 'Interfaz: índice, 27 secciones plegables, ruta guiada y pestañas de CHSH funcionan', ok: okN, detail: okN ? '27 secciones · enlaces y ruta válidos · pestañas exclusivas' : detN }); }
+        R.push({ name: 'Interfaz: índice, 28 secciones plegables, ruta guiada y pestañas de CHSH funcionan', ok: okN, detail: okN ? '28 secciones · enlaces y ruta válidos · pestañas exclusivas' : detN }); }
       { let okP = true, detP = ''; const sv = { n: CB.n, ops: CB.ops.slice(), view: CB.view, sel: byId('c_n').value }, seenBak = JSON.stringify(RT.seen);
         try {
           CB.n = 2; CB.ops = [{ g: 'H', q: 0 }, { g: 'CNOT', c: 0, t: 1 }]; CB.view = null; cbRender();
@@ -3094,6 +3228,13 @@ function testsRun() {
           refRender(); const nf = byId('rf_tab').querySelectorAll('.card').length; if (nf !== 11 || /✗/.test(byId('rf_tab').textContent)) { ok26 = false; det26 += 'referencias ' + nf + '; '; }
         } catch (e) { ok26 = false; det26 += String(e && e.message || e); }
         R.push({ name: 'Interfaz: las secciones de benchmarking y tomografía, entrelazamiento y referencias ejecutan sus experimentos (RB, barrido 1/N, Werner, GHZ/W/aleatorio, Page) y la tabla de 11 referencias sale completa y sin fallos', ok: ok26, detail: ok26 ? 'RB + tomografía + entrelazamiento + 11 referencias comprobados' : det26 }); }
+      { let ok27 = true, det27 = '';
+        try { byId('wh_mu').value = '12'; byId('wh_b').value = '4'; byId('wh_t0').value = '2.8'; whRun(); const t = byId('wh_out').textContent; if (!/μ = −12: máximo 0\.4\d\d en t₁ = 3/.test(t) || !/μ = \+12: máximo 0\.1\d\d/.test(t)) { ok27 = false; det27 += 'curvas: ' + t.slice(0, 120) + '; '; }
+          whOverlap(); if (!/99\.1\d %/.test(byId('wh_out').textContent)) { ok27 = false; det27 += 'solapamiento; '; }
+          byId('wh_mu').value = '0'; whRun(); if (!/máximo/.test(byId('wh_out').textContent)) { ok27 = false; det27 += 'μ = 0; '; }
+          byId('wh_mu').value = '12'; whRun();
+        } catch (e) { ok27 = false; det27 += String(e && e.message || e); }
+        R.push({ name: 'Interfaz: la sección del agujero de gusano de 9 qubits dibuja las dos curvas (μ = ∓12: máximo ≈ 0,4 en t₁ = 3 frente a ≈ 0,1) y calcula el solapamiento con el estado fundamental', ok: ok27, detail: ok27 ? 'curvas + solapamiento comprobados' : det27 }); }
       const ms = performance.now() - t0, okAll = R.every(r => r.ok); semRender(R);
       byId('estado').innerHTML = (okAll ? '✓ Listo · ' : '✗ ') + R.filter(r => r.ok).length + '/' + R.length + ' pruebas superadas (' + ms.toFixed(0) + ' ms)';
       out.innerHTML = `<p class="${okAll ? 'ok' : 'bad'}"><b>${R.filter(r => r.ok).length}/${R.length} pruebas superadas</b> <span class="small">(${ms.toFixed(0)} ms)</span></p>` +
@@ -3152,7 +3293,7 @@ function navInit() {
       if (ri < ROUTA.length - 1) { nb.textContent = 'Siguiente en la ruta: ' + ROUTA[ri + 1][1] + ' →'; nb.addEventListener('click', () => { navGo(ROUTA[ri + 1][0]); }); } else { nb.textContent = 'Fin de la ruta · volver al índice ↑'; nb.addEventListener('click', navTop); }
       row.appendChild(nb); body.appendChild(row); }
   });
-  rutaLoad(); rutaRender();
+  rutaLoad(); rutaRender(); try { whRun(); } catch (e) { }
   byId('nav').addEventListener('click', e => { const a = e.target.closest('a[data-go]'); if (!a) return; e.preventDefault(); const tb = a.getAttribute('data-tab'); navGo(a.getAttribute('data-go'), tb === null ? undefined : +tb); });
   const fromHash = () => { const m = /^#sec_(.+)$/.exec(location.hash); if (m) secOpen(m[1], true); };
   window.addEventListener('hashchange', fromHash); fromHash();
@@ -3308,6 +3449,23 @@ function enPage() {
   const n = Math.min(+byId('en_n').value, 8), k = Math.floor(n / 2), A = Array.from({ length: k }, (_, i) => i), M = 200; let a = 0, a2 = 0; for (let t = 0; t < M; t++) { const e = entropyBits(haarState(n, Math.random), A); a += e; a2 += e * e; }
   const m = a / M, sd = Math.sqrt(Math.max(0, a2 / M - m * m) / M), ex = pageBits(1 << k, 1 << (n - k));
   byId('en_out').innerHTML += '<hr style="border:0;border-top:1px solid var(--line)">' + M + ' estados al azar de ' + n + ' qubits (corte ' + k + '|' + (n - k) + (n < +byId('en_n').value ? ', limitado a 8 qubits por tiempo' : '') + '): entropía media ' + m.toFixed(4) + ' ± ' + sd.toFixed(4) + ' bits · Page ' + ex.toFixed(4) + ' bits · máximo posible ' + k + ' bits';
+}
+function whRun() {
+  const mu = +byId('wh_mu').value, b = +byId('wh_b').value, t0 = +byId('wh_t0').value; byId('wh_muv').textContent = mu; byId('wh_bv').textContent = b; byId('wh_t0v').textContent = t0.toFixed(1);
+  const g = []; for (let k = 0; k <= 40; k++) g.push(k / 4); const m = whProto(-mu, t0, b, g), p = whProto(mu, t0, b, g);
+  const cv = byId('wh_cv'), c = cv.getContext('2d'), W = cv.width, H = cv.height, L = 34, B = 24, T0 = 8, R0 = 8, mx = Math.max(0.5, Math.ceil(Math.max(...m, ...p) * 10) / 10); c.clearRect(0, 0, W, H);
+  const X = t => L + (W - L - R0) * t / 10, Y = v => H - B - (H - B - T0) * v / mx; c.font = '10px sans-serif'; c.fillStyle = cssv('--mut'); c.strokeStyle = cssv('--grid'); c.lineWidth = 1;
+  [0, mx / 2, mx].forEach(y => { c.beginPath(); c.moveTo(L, Y(y)); c.lineTo(W - R0, Y(y)); c.stroke(); c.fillText(y.toFixed(2), 2, Y(y) + 3); }); [0, 2, 4, 6, 8, 10].forEach(t => c.fillText(String(t), X(t) - 3, H - 10));
+  c.fillText('t₁', W - 18, H - 10);
+  const line = (a, col) => { c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); a.forEach((v, i) => { const x = X(g[i]), y = Y(v); if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.stroke(); };
+  line(p, cssv('--mut')); line(m, cssv('--ac'));
+  c.fillStyle = cssv('--ac'); c.fillText('μ = −' + mu, L + 6, T0 + 10); c.fillStyle = cssv('--mut'); c.fillText('μ = +' + mu, L + 6, T0 + 22);
+  const im = m.indexOf(Math.max(...m)), ip = p.indexOf(Math.max(...p));
+  byId('wh_out').innerHTML = 'Información mutua I(T:P) en bits (β = ' + b + ', −t₀ = −' + t0.toFixed(1) + ').<br>μ = −' + mu + ': máximo <b>' + m[im].toFixed(3) + '</b> en t₁ = ' + g[im] + '<br>μ = +' + mu + ': máximo <b>' + p[ip].toFixed(3) + '</b> en t₁ = ' + g[ip] + '<br>Con μ = ∓12, β = 4 y −t₀ = −2,8 es el caso del artículo: la señal pasa con un signo y casi no con el otro. Es la evolución exacta del protocolo ideal, sin ruido ni compilación a puertas.';
+}
+function whOverlap() {
+  const F = whTFD(+byId('wh_b').value), g = whGround(0.3, 25, 5), o = whDot(F, g), ov = o[0] * o[0] + o[1] * o[1];
+  byId('wh_out').innerHTML += '<hr style="border:0;border-top:1px solid var(--line)">Solapamiento entre el estado doble térmico (β = ' + byId('wh_b').value + ') y el estado fundamental de H_L + H_R + 0,3·ΣT_j: <b>' + (ov * 100).toFixed(2) + ' %</b>. Con β = 4 es ≈ 99,1 %: por eso basta preparar el estado fundamental del sistema acoplado.';
 }
 function refRender() {
   const rows = refBattery(), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
