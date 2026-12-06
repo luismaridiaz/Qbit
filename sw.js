@@ -1,6 +1,6 @@
 // Service worker: caché de la aplicación para uso sin conexión.
 // Al cambiar cualquier archivo, sube VERSION para que los dispositivos descarguen la nueva versión.
-const VERSION = 'qubits-v29';
+const VERSION = 'qubits-v31';
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
