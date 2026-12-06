@@ -239,6 +239,16 @@
   <canvas id="n_cv" width="320" height="150" role="img" aria-label="Decaimiento frente a t sobre T1: población del estado |1⟩ (línea continua azul) y coherencia (línea discontinua naranja); los valores numéricos están en el texto de abajo"></canvas>
   <div class="small">Línea continua azul: población de |1⟩ = e^(−t/T1). Línea discontinua naranja: coherencia de fase = e^(−t/T2). Raya gris: el t/T1 elegido.</div>
   <div class="mono" id="n_out" aria-live="polite"></div>
+<details class="vida" style="margin-top:8px"><summary>🌡️ ¿Por qué se enfría a casi −273 °C? <span class="tag">cero absoluto · equilibrio de Boltzmann</span></summary>
+<p class="small"><b class="k">Cero absoluto:</b> 0 K = −273,15 °C. La temperatura mide la agitación térmica de las partículas, y por debajo de cero agitación no hay nada: esa es la temperatura mínima posible. El tercer principio dice que no se alcanza en un número finito de pasos. Quedan siempre fluctuaciones cuánticas (energía del punto cero).</p>
+<p class="small"><b class="k">Qué tiene que ver con el qubit:</b> un qubit superconductor distingue |0⟩ y |1⟩ por una energía hf (aquí, f en GHz). Si la agitación térmica kT es comparable, el entorno lo excita solo. En equilibrio, P(|1⟩) = 1/(1 + e^(hf/kT)). Mueve los controles:</p>
+<label class="small">Frecuencia del qubit = <span id="th_fv">5.0</span> GHz</label>
+<input type="range" id="th_f" aria-label="Frecuencia del qubit en GHz" min="1" max="10" step="0.5" value="5" data-input="thRun()">
+<label class="small">Temperatura = <span id="th_Tv">15.1 mK</span> (escala logarítmica: de 5 mK a 300 K)</label>
+<input type="range" id="th_T" aria-label="Temperatura, escala logarítmica" min="0.7" max="5.5" step="any" value="1.1761" data-input="thRun()">
+<div class="mono" id="th_out" style="white-space:pre-line" aria-live="polite"></div>
+<p class="small"><b class="k">Ojo, equilibrio ideal ≠ chip real:</b> en qubits medidos, la población excitada es de 0,1 % a unos pocos % (temperaturas efectivas de ≈ 35 a 130 mK), mucho mayor que la de equilibrio con la nevera, por calor residual y radiación que llegan al chip. Una nevera de dilución llega a ≈ 10 mK en su placa más fría; un qubit de 5 GHz corresponde a ≈ 240 mK.</p>
+<p class="small"><b class="k">Fuentes:</b> <a href="https://arxiv.org/abs/1412.2772" target="_blank" rel="noopener">Jin et al. 2015, Phys. Rev. Lett. 114, 240501: población térmica y residual de un transmon 3D</a> · <a href="https://arxiv.org/abs/2012.01438" target="_blank" rel="noopener">Diseño de encapsulado de microondas para procesadores superconductores (arXiv 2012.01438): ≈ 10 mK de base y ≈ 240 mK para 5 GHz</a>. Las cifras de este párrafo vienen de los fragmentos que leí de esas dos fuentes; no he leído los artículos completos.</p></details>
   <details style="margin-top:8px"><summary class="small">Tiempos reales por tecnología (órdenes de magnitud)</summary>
     <table class="small" style="width:100%;border-collapse:collapse">
       <tr><th align="left">Tecnología</th><th align="left">Coherencia</th><th align="left">Puerta de 2 qubits</th><th align="left">Puertas por coherencia</th></tr>
@@ -592,7 +602,8 @@
 <div class="card">
   <p class="small">Un autotest en verde solo vale si <b>fallaría</b> ante un error. Aquí se introduce a propósito un bug cada vez (una puerta mal definida, una CNOT invertida…), se ejecutan todas las pruebas y se muestra cuáles lo detectan.
   Un mutante que <b>sobrevive</b> (nadie falla) delata una prueba débil. Es un experimento: se restaura el motor después de cada mutante y al final se comprueba que todo vuelve a pasar.</p>
-  <button class="alt" data-click="mutRun()">Romper el motor</button>
+  <button class="alt" data-click="mutRun('all')">Romper el motor (completo)</button> <button class="alt" data-click="mutRun('fast')">Rápido (para en el primer fallo)</button>
+  <p class="small">El modo rápido detiene cada mutante en la primera prueba que lo detecta: dice si se detecta, pero no cuántas pruebas lo detectan. El completo da la lista entera.</p>
   <div id="mu_out" class="small" aria-live="polite"></div>
 </div>
 
@@ -837,7 +848,7 @@ const G = {
   T: [[C(1), C(0)], [C(0), C(SQ, SQ)]],
   Ry: t => { const c = Math.cos(t / 2), s = Math.sin(t / 2); return [[C(c), C(-s)], [C(s), C(c)]]; }
 };
-function mk(n) { const N = 1 << n; const re = new Float64Array(N), im = new Float64Array(N); re[0] = 1; return { n, re, im }; }
+function mk(n) { if (!Number.isInteger(n) || n < 0 || n > 30) throw new Error('mk: n debe ser un entero entre 0 y 30 (con 1 << 32 el desplazamiento da 1 y el vector sale vacío)'); const N = 1 << n; const re = new Float64Array(N), im = new Float64Array(N); re[0] = 1; return { n, re, im }; }
 function basis(n, k) { const s = mk(n); s.re[0] = 0; s.re[k] = 1; return s; }
 function clone(s) { return { n: s.n, re: Float64Array.from(s.re), im: Float64Array.from(s.im) }; }
 function g1(s, q, m) {
@@ -1041,6 +1052,12 @@ function vqeH2(row, starts = [[0.3, 0.2], [-1.0, 0.5]]) {
   return { E: best.f, th: best.x, hist: best.hist, exact: h2Exact(g), hf: row[6], fci: row[7] };
 }
 // ---- Memoria ----
+// ---- temperatura y población térmica de un qubit (equilibrio de Boltzmann) ----
+const H_PLANCK = 6.62607015e-34, K_BOLTZ = 1.380649e-23;   // exactas en el SI desde 2019
+const kelvinToC = k => k - 273.15;
+const hfOverK = fGHz => H_PLANCK * fGHz * 1e9 / K_BOLTZ;   // en kelvin: la temperatura cuya energía térmica kT iguala la del salto del qubit
+function thermalExcited(fGHz, TK) { if (!(TK > 0)) return 0; return 1 / (1 + Math.exp(hfOverK(fGHz) / TK)); }   // P(|1⟩) = 1/(1 + e^(hf/kT)), nunca supera 1/2
+function effTemp(fGHz, p) { if (!(p > 0 && p < 0.5)) return NaN; return hfOverK(fGHz) / Math.log((1 - p) / p); }   // inversa: T que da esa población
 function memBytes(n) { return Math.pow(2, n) * 16; }
 // ---- Autotest ----
 // ---- Interferencia, BB84, constructor ----
@@ -1261,7 +1278,7 @@ function scMatch(sc, defects) { const m = defects.length; if (!m) return { cost:
   const v = f((1 << m) - 1); return { cost: v >> 1, par: v & 1, greedy: false }; }
 function scFail(sc, e) { const m = scMatch(sc, scSyndrome(sc, e)); let ep = 0; for (let q = 0; q < sc.d; q++) ep ^= e[q]; return { fail: ep ^ m.par, greedy: m.greedy, cost: m.cost, par: m.par }; }
 function scRate(sc, p, shots, rg) { let f = 0, gr = 0; const e = new Uint8Array(sc.n); for (let k = 0; k < shots; k++) { for (let q = 0; q < sc.n; q++) e[q] = rg() < p ? 1 : 0; const r = scFail(sc, e); f += r.fail; gr += r.greedy ? 1 : 0; } return { rate: f / shots, greedy: gr }; }
-function scExact(sc, p) { let tot = 0; const e = new Uint8Array(sc.n); for (let m = 0; m < (1 << sc.n); m++) { let w = 0; for (let q = 0; q < sc.n; q++) { e[q] = (m >> q) & 1; w += e[q]; } if (scFail(sc, e).fail) tot += Math.pow(p, w) * Math.pow(1 - p, sc.n - w); } return tot; }
+function scExact(sc, p) { if (sc.n > 25) throw new Error('scExact: solo para d ≤ 5 (2^n configuraciones)'); let tot = 0; const e = new Uint8Array(sc.n); for (let m = 0; m < (1 << sc.n); m++) { let w = 0; for (let q = 0; q < sc.n; q++) { e[q] = (m >> q) & 1; w += e[q]; } if (scFail(sc, e).fail) tot += Math.pow(p, w) * Math.pow(1 - p, sc.n - w); } return tot; }
 function crossing(ps, a, b) { const n = ps.length, D = ps.map((_, i) => a[i] - b[i]); let sx = 0, sy = 0, sxx = 0, sxy = 0; for (let i = 0; i < n; i++) { sx += ps[i]; sy += D[i]; sxx += ps[i] * ps[i]; sxy += ps[i] * D[i]; } const k = (n * sxy - sx * sy) / (n * sxx - sx * sx), c = (sy - k * sx) / n; return k < 0 ? -c / k : null; }   // cruce de dos curvas p_L(d_pequeño) y p_L(d_grande): cero del ajuste lineal de su diferencia (la diferencia pasa de + a −)
 const SC_SWEEP_PS = [.06, .07, .08, .09, .10, .11, .12, .13];
 function scSweep(ds, shots, seed) { const out = {}; let gr = 0; for (const d of ds) { const sc = scBuild(d); out[d] = SC_SWEEP_PS.map(p => { const r = scRate(sc, p, shots, rng(seed + d * 7 + Math.round(p * 1000))); gr += r.greedy; return r.rate; }); } return { ps: SC_SWEEP_PS, pl: out, greedy: gr }; }
@@ -1275,6 +1292,7 @@ function qftReg(s, q0, cnt, inv) {   // QFT (o su inversa) solo sobre los qubits
   else { for (let a = 0, b = cnt - 1; a < b; a++, b--) swapQ(s, q0 + a, q0 + b); for (let j = cnt - 1; j >= 0; j--) { for (let k = cnt - 1; k > j; k--) cphase(s, q0 + k, q0 + j, -Math.PI / Math.pow(2, k - j)); g1(s, q0 + j, G.H); } }
   return s; }
 function shorDist(N, a, t) {   // estimación de fase: t qubits de conteo + L de trabajo; el oráculo |x⟩|y⟩ → |x⟩|aˣ·y mod N⟩ se aplica como permutación (no descompuesto en puertas)
+  if (!(t >= 1 && t <= 12)) throw new Error('shorDist: t debe estar entre 1 y 12'); if (!(N >= 3)) throw new Error('shorDist: N ≥ 3');
   const L = Math.ceil(Math.log2(N)), n = t + L, s = mk(n), T = 1 << t, W = 1 << L; s.re.fill(0); s.im.fill(0); const amp = 1 / Math.sqrt(T);
   for (let x = 0; x < T; x++) s.re[x * W + 1] = amp;   // (H^t |0⟩) ⊗ |1⟩
   const re = new Float64Array(s.re.length), im = new Float64Array(s.re.length); let f = 1 % N;
@@ -1347,6 +1365,7 @@ function redRho(s, A) { const n = s.n, da = 1 << A.length, db = 1 << (n - A.leng
 function entropyBits(s, A) { const r = redRho(s, A), e = eigsHerm(r.re, r.im); let S = 0; for (const x of e) if (x > 1e-12) S -= x * Math.log2(x); return S; }
 function negPure(s, A) { const r = redRho(s, A), e = eigsHerm(r.re, r.im); let t = 0; for (const x of e) if (x > 0) t += Math.sqrt(x); return (t * t - 1) / 2; }   // ((Σ√λ)² − 1)/2
 function negFull(s, A) {   // negatividad con la transpuesta parcial explícita del ρ completo (n ≤ 5)
+  if (s.n > 5) throw new Error('negFull: solo para n ≤ 5');
   const n = s.n, N = 1 << n, inA = new Set(A), re = [], im = []; for (let i = 0; i < N; i++) { re.push(new Array(N).fill(0)); im.push(new Array(N).fill(0)); }
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const bi = bitsOf(i, n), bj = bitsOf(j, n); let ii = 0, jj = 0;
     for (let q = 0; q < n; q++) { const x = inA.has(q) ? bj[q] : bi[q], y = inA.has(q) ? bi[q] : bj[q]; ii = ii * 2 + x; jj = jj * 2 + y; }
@@ -1485,8 +1504,8 @@ const SEC_RE = [['s1', /^(H·H|Norma conservada|Bloch|Hola mundo)/], ['s2', /^(B
   ['s7', /^Teletransporte/], ['s8', /^GHZ/], ['s9', /^(Hamiltoniano|Energías|H₂|VQE|Disociación)/], ['s10', /^Interferencia:/], ['s11', /^BB84/], ['s12', /^(Constructor|OpenQASM|Tabla de amplitudes|Retos)/], ['s13', /^Código de 3 qubits/], ['s16', /^RM:/], ['s17', /^PET:/], ['s18', /^Errores comunes:/], ['s19', /^RSA-2048:/], ['s20', /^QFT:/], ['s21', /^Estabilizadores:/], ['s22', /^(Repetición:|Superficie:)/], ['s23', /^Shor:/], ['s24', /^(Benchmarking:|Tomografía:)/], ['s25', /^Entrelazamiento:/], ['s26', /^Referencias:/]];
 function semOf(name) { for (const [id, re] of SEC_RE) if (re.test(name)) return id; return null; }
 let _ORIG = null;
-function mutOrig() { if (!_ORIG) _ORIG = { X: G.X, Z: G.Z, S: G.S, T: G.T, H: G.H, Rz: G.Rz, cnot, multiZ, negateAll, applyErr, gameWin, lossSAnalytic, validateOps, rotX, rmSignal, irMz, randomsRate, poissonDraw, coinStep, retoFid, noiseParams, rsaCompare, cphase, h2RefGap, tabCnot, scMatch, shorPost, rbFit, rbSeq, tomo1, negPure, pageBits }; return _ORIG; }
-function mutRestore() { const o = mutOrig(); G.X = o.X; G.Z = o.Z; G.S = o.S; G.T = o.T; G.H = o.H; G.Rz = o.Rz; cnot = o.cnot; multiZ = o.multiZ; negateAll = o.negateAll; applyErr = o.applyErr; gameWin = o.gameWin; lossSAnalytic = o.lossSAnalytic; validateOps = o.validateOps; rotX = o.rotX; rmSignal = o.rmSignal; irMz = o.irMz; randomsRate = o.randomsRate; poissonDraw = o.poissonDraw; coinStep = o.coinStep; retoFid = o.retoFid; noiseParams = o.noiseParams; rsaCompare = o.rsaCompare; cphase = o.cphase; h2RefGap = o.h2RefGap; tabCnot = o.tabCnot; scMatch = o.scMatch; shorPost = o.shorPost; rbFit = o.rbFit; rbSeq = o.rbSeq; tomo1 = o.tomo1; negPure = o.negPure; pageBits = o.pageBits; SPY_SIGN[3] = -1; }
+function mutOrig() { if (!_ORIG) _ORIG = { X: G.X, Z: G.Z, S: G.S, T: G.T, H: G.H, Rz: G.Rz, cnot, multiZ, negateAll, applyErr, gameWin, lossSAnalytic, validateOps, rotX, rmSignal, irMz, randomsRate, poissonDraw, coinStep, retoFid, noiseParams, rsaCompare, cphase, h2RefGap, tabCnot, scMatch, shorPost, rbFit, rbSeq, tomo1, negPure, pageBits, mk, thermalExcited }; return _ORIG; }
+function mutRestore() { const o = mutOrig(); G.X = o.X; G.Z = o.Z; G.S = o.S; G.T = o.T; G.H = o.H; G.Rz = o.Rz; cnot = o.cnot; multiZ = o.multiZ; negateAll = o.negateAll; applyErr = o.applyErr; gameWin = o.gameWin; lossSAnalytic = o.lossSAnalytic; validateOps = o.validateOps; rotX = o.rotX; rmSignal = o.rmSignal; irMz = o.irMz; randomsRate = o.randomsRate; poissonDraw = o.poissonDraw; coinStep = o.coinStep; retoFid = o.retoFid; noiseParams = o.noiseParams; rsaCompare = o.rsaCompare; cphase = o.cphase; h2RefGap = o.h2RefGap; tabCnot = o.tabCnot; scMatch = o.scMatch; shorPost = o.shorPost; rbFit = o.rbFit; rbSeq = o.rbSeq; tomo1 = o.tomo1; negPure = o.negPure; pageBits = o.pageBits; mk = o.mk; thermalExcited = o.thermalExcited; SPY_SIGN[3] = -1; }
 const MUTANTS = [
   { n: 'X no hace nada', d: 'G.X = identidad', f() { G.X = [[C(1), C(0)], [C(0), C(1)]]; } },
   { n: 'Z no hace nada', d: 'G.Z = identidad', f() { G.Z = [[C(1), C(0)], [C(0), C(1)]]; } },
@@ -1520,11 +1539,13 @@ const MUTANTS = [
   { n: 'PET: aleatorias sin el factor 2', d: 'randomsRate = τ·S₁·S₂: la ventana de coincidencia es de ancho 2τ', f() { randomsRate = (S1, S2, tau) => tau * S1 * S2; } },
   { n: 'PET: el conteo no tiene ruido de Poisson', d: 'poissonDraw devuelve siempre la media: desaparece el ruido de la imagen', f() { poissonDraw = (lam, rnd) => Math.round(lam); } },
   { n: 'Hola mundo: la moneda también interfiere', d: 'coinStep aplica la matriz de Hadamard a las probabilidades: la «moneda» vuelve a 0 como un qubit', f() { coinStep = (p, op) => op === 'X' ? [p[1], p[0]] : [(p[0] + p[1]) * Math.SQRT1_2, (p[0] - p[1]) * Math.SQRT1_2]; } },
-  { n: 'Retos: se comprueban solo las probabilidades', d: 'retoFid ignora las fases: (|0⟩+|1⟩)/√2 y (|0⟩−|1⟩)/√2 pasarían por iguales', f() { retoFid = (n, ops, tgt) => { const s = runCircuit(n, ops); let a = 0; for (let i = 0; i < tgt.length; i++) a += Math.sqrt(s.re[i] * s.re[i] + s.im[i] * s.im[i]) * Math.hypot(tgt[i][0], tgt[i][1]); return a * a; }; } }
+  { n: 'Retos: se comprueban solo las probabilidades', d: 'retoFid ignora las fases: (|0⟩+|1⟩)/√2 y (|0⟩−|1⟩)/√2 pasarían por iguales', f() { retoFid = (n, ops, tgt) => { const s = runCircuit(n, ops); let a = 0; for (let i = 0; i < tgt.length; i++) a += Math.sqrt(s.re[i] * s.re[i] + s.im[i] * s.im[i]) * Math.hypot(tgt[i][0], tgt[i][1]); return a * a; }; } },
+  { n: 'Población térmica con el signo del exponente cambiado', d: 'P = 1/(1 + e^(−hf/kT)): a temperatura ambiente daría ≈ 0,5 pero al enfriar subiría a 1 (el qubit arrancaría en |1⟩)', f() { thermalExcited = (fGHz, TK) => TK > 0 ? 1 / (1 + Math.exp(-hfOverK(fGHz) / TK)) : 0; } },
+  { n: 'mk sin límite de qubits', d: 'quita la comprobación n ≤ 30: con n = 32, 1 << n vale 1 y el vector sale de una sola amplitud', f() { mk = function (n) { const N = 1 << n; const re = new Float64Array(N), im = new Float64Array(N); re[0] = 1; return { n, re, im }; }; } }
 ];
-function mutOne(i) {   // aplica el mutante i, ejecuta todas las pruebas, restaura siempre
+function mutOne(i, fast) {   // aplica el mutante i, ejecuta todas las pruebas, restaura siempre
   mutOrig(); let fails = [];
-  try { MUTANTS[i].f(); fails = runTests().filter(r => !r.ok).map(r => r.name); } finally { mutRestore(); }
+  try { MUTANTS[i].f(); fails = runTests(fast).filter(r => !r.ok).map(r => r.name); } finally { mutRestore(); }
   return fails;
 }
 
@@ -1601,6 +1622,7 @@ function noisyStats(n, ops, eps, trials, rnd) {
   return { fid: fid / trials, pClean: clean / trials, probs: pr, ideal: pi, tvd: tvd / 2 };
 }
 function noisyExact(n, ops, eps) {   // enumera todas las ramas de error (solo para circuitos cortos): referencia independiente de las trayectorias
+  if (ops.length > 8) throw new Error('noisyExact: solo para circuitos de hasta 8 puertas (2^puertas ramas)');
   const ideal = runCircuit(n, ops), pr = new Array(1 << n).fill(0); let fid = 0;
   (function rec(k, s, w) {
     if (k === ops.length) { fid += w * overlap2(ideal, s); const p = probs(s); for (let i = 0; i < p.length; i++) pr[i] += w * p[i]; return; }
@@ -1708,8 +1730,10 @@ function chshBestDir(kind, pa, pb, p, K) {   // mejor |S| sobre una rejilla de K
   return { S: best, a: ang[arg[0]], ap: ang[arg[1]], b: ang[arg[2]], bp: ang[arg[3]] };
 }
 
-function runTests() {
-  const R = [], T = (name, ok, detail) => R.push({ name, ok: !!ok, detail });
+const STOP_FAST = { parada: 'primer fallo' };   // se lanza al primer fallo cuando runTests(true): basta para saber que un mutante se detecta
+function runTests(stop) { const R = []; try { runTestsCore(R, !!stop); } catch (e) { if (e !== STOP_FAST) throw e; } return R; }
+function runTestsCore(R, stop) {
+  const T = (name, ok, detail) => { if (stop && !ok && name.indexOf('[object Object]') >= 0) throw STOP_FAST; R.push({ name, ok: !!ok, detail }); if (stop && !ok) throw STOP_FAST; };   // el catch de cada bloque llamaría a T con la parada: se vuelve a lanzar sin añadir una fila falsa
   const near = (a, b, e = 1e-9) => Math.abs(a - b) < e;
   try {
   { const s = mk(1); g1(s, 0, G.H); g1(s, 0, G.H); T('H·H = I', near(s.re[0], 1) && near(s.re[1], 0) && near(s.im[0], 0), `⟨0|ψ⟩=${s.re[0].toFixed(12)}`); }
@@ -1761,6 +1785,19 @@ function runTests() {
   } catch (e) { T('EXCEPCIÓN en la prueba nº 10: ' + String(e && e.message || e), false, String(e && e.stack || '').slice(0, 220)); }
   try {
   T('Memoria: 30 qubits = 16 GiB (complex128)', memBytes(30) === 16 * 1024 ** 3, `${memBytes(30)} B`);
+  { const rel = (a, b) => Math.abs(a - b) / Math.abs(b);
+    T('Relajación térmica: P(|1⟩) a 5 GHz vale 0,4998 a 300 K, 0,4850 a 4 K y 1,13·10⁻⁷ a 15 mK (cuentas a mano)', Math.abs(thermalExcited(5, 300) - .4998) < 1e-4 && Math.abs(thermalExcited(5, 4) - .4850) < 2e-4 && rel(thermalExcited(5, .015), 1.13e-7) < .01, `${thermalExcited(5, 300).toFixed(4)} · ${thermalExcited(5, 4).toFixed(4)} · ${thermalExcited(5, .015).toExponential(2)}`);
+    { let mono = true, prev = -1; for (const T0 of [.005, .01, .02, .05, .1, 1, 10, 300, 1e4, 1e6]) { const q = thermalExcited(5, T0); if (!(q > prev) || q >= .5) mono = false; prev = q; }
+      T('Relajación térmica: P(|1⟩) crece con T, nunca llega a 1/2 (el calor no invierte la población), y vale 0 en el cero absoluto', mono && thermalExcited(5, 0) === 0 && Math.abs(thermalExcited(5, 1e9) - .5) < 1e-6, 'monótona y < ½'); }
+    { let ok = true; for (const [f, T0] of [[5, .02], [5, .05], [2, .1], [8, .03]]) { const q = thermalExcited(f, T0), Te = effTemp(f, q); if (rel(Te, T0) > 1e-9) ok = false; }
+      T('Relajación térmica: la temperatura efectiva invierte la población (ida y vuelta) y 0,1 % a 5 GHz equivale a ≈ 34,7 mK', ok && Math.abs(effTemp(5, .001) * 1000 - 34.7) < .2, `${(effTemp(5, .001) * 1000).toFixed(2)} mK`); }
+    T('Relajación térmica: h·f/k vale 47,99 mK por GHz y 0 K = −273,15 °C (constantes exactas del SI)', Math.abs(hfOverK(1) * 1000 - 47.99) < .01 && kelvinToC(0) === -273.15 && Math.abs(kelvinToC(.015) + 273.135) < 1e-9, `${(hfOverK(1) * 1000).toFixed(3)} mK/GHz`); }
+  { const thr = f => { try { f(); return false; } catch (e) { return true; } };
+    T('Memoria: mk rechaza n = 31, 32, −1 y 2,5 (con 1 << 32 el vector saldría de 1 amplitud) y acepta 0 y 20', thr(() => mk(31)) && thr(() => mk(32)) && thr(() => mk(-1)) && thr(() => mk(2.5)) && mk(0).re.length === 1 && mk(20).re.length === 1048576, 'límites 0 ≤ n ≤ 30');
+    T('Superficie: scExact rechaza d = 7 (49 qubits) en vez de iterar mal, y d = 3 sigue calculando', thr(() => scExact(scBuild(7), .1)) && Number.isFinite(scExact(scBuild(3), .1)), 'guard sc.n ≤ 25');
+    T('Shor: shorDist rechaza t = 0 y t = 13 y acepta t = 8', thr(() => shorDist(15, 7, 0)) && thr(() => shorDist(15, 7, 13)) && !thr(() => shorDist(15, 7, 8)), '1 ≤ t ≤ 12');
+    T('Constructor: noisyExact rechaza 9 puertas y acepta 8', thr(() => noisyExact(1, Array.from({ length: 9 }, () => ({ g: 'H', q: 0 })), .1)) && !thr(() => noisyExact(1, Array.from({ length: 8 }, () => ({ g: 'H', q: 0 })), .1)), 'ramas 2^puertas ≤ 256');
+    T('Entrelazamiento: negFull rechaza n = 6 y acepta n = 5', thr(() => negFull(mk(6), [0])) && !thr(() => negFull(mk(5), [0])), 'n ≤ 5'); }
   } catch (e) { T('EXCEPCIÓN en la prueba nº 11: ' + String(e && e.message || e), false, String(e && e.stack || '').slice(0, 220)); }
   try {
   { let ok = true, det = [];
@@ -2280,7 +2317,6 @@ function runTests() {
   { const rows = refBattery(); for (const r of rows) T('Referencias: ' + r.claim, r.ok, r.val + ' · literatura: ' + r.lit + ' · ' + r.ref);
     T('Referencias: la batería tiene 11 filas, cada una con enlace https a una fuente', rows.length === 11 && rows.every(r => /^https?:\/\//.test(r.url)), rows.length + ' filas'); }
   } catch (e) { T('EXCEPCIÓN en la prueba nº 86: ' + String(e && e.message || e), false, String(e && e.stack || '').slice(0, 220)); }
-  return R;
 }
 try { document.getElementById('estado').textContent = 'Paso 2/3: motor cargado, preparando la interfaz…'; } catch (e) { }
 if (typeof module !== 'undefined') module.exports = { runTests };
@@ -2453,6 +2489,14 @@ function memRun() {
 }
 
 // ---------- 3b ruido T1/T2 ----------
+function thRun() {
+  const f = +byId('th_f').value, TmK = Math.pow(10, +byId('th_T').value), TK = TmK / 1000;
+  byId('th_fv').textContent = f.toFixed(1);
+  const tl = TmK < 1000 ? TmK.toFixed(TmK < 100 ? 1 : 0) + ' mK' : (TK < 10 ? TK.toFixed(2) : TK.toFixed(0)) + ' K';
+  byId('th_Tv').textContent = tl;
+  const p = thermalExcited(f, TK), hk = hfOverK(f) * 1000;
+  byId('th_out').textContent = `T = ${tl} = ${kelvinToC(TK).toFixed(TK < 1 ? 3 : 1)} °C\nhf/k = ${hk.toFixed(1)} mK (T / (hf/k) = ${(TmK / hk).toPrecision(2)})\nP(|1⟩) en equilibrio = ${p < 0.001 ? p.toExponential(1) : (p * 100).toFixed(p < 0.1 ? 2 : 1) + ' %'}`;
+}
 function noiseUI() {
   const tt = +byId('n_t').value, r = +byId('n_r').value, p = +byId('n_p').value;
   byId('n_tv').textContent = tt.toFixed(2); byId('n_rv').textContent = r.toFixed(2); byId('n_pv').textContent = p.toFixed(2);
@@ -2875,24 +2919,24 @@ function semRender(R) {
     b.className = 'sem ' + (a && a.ok === a.n ? 'ok' : 'bad'); b.textContent = a ? (a.ok === a.n ? '✓ ' : '✗ ') + a.ok + '/' + a.n + ' pruebas' : 'sin pruebas'; b.setAttribute('title', 'Pruebas del autotest que respaldan esta sección'); });
   return sin;
 }
-function mutRun() {
-  const out = byId('mu_out'), rows = []; let i = 0;
+function mutRun(mode) {
+  const fast = mode === 'fast', out = byId('mu_out'), rows = []; let i = 0, t00 = performance.now();
   out.innerHTML = '<p>Ejecutando mutante 1/' + MUTANTS.length + '…</p>';
   (function next() {
     if (i < MUTANTS.length) {
-      out.innerHTML = `<p>Ejecutando mutante ${i + 1}/${MUTANTS.length}: ${MUTANTS[i].n}…</p>`;
-      engCall({ cmd: 'mut', i }).then(function (r) { rows.push({ m: MUTANTS[i], fails: r.err ? ['EXCEPCIÓN: ' + r.err] : r.fails }); i++; next(); });
+      out.innerHTML = `<p><progress value="${i}" max="${MUTANTS.length}"></progress> Ejecutando mutante ${i + 1}/${MUTANTS.length}${fast ? ' (rápido)' : ''}: ${MUTANTS[i].n}…</p>`;
+      engCall({ cmd: 'mut', i, fast }).then(function (r) { rows.push({ m: MUTANTS[i], fails: r.err ? ['EXCEPCIÓN: ' + r.err] : r.fails }); i++; next(); });
       return;
     }
-    engCall({ cmd: 'tests' }).then(function (b) { mutFinish(out, rows, b.R || []); });
+    engCall({ cmd: 'tests' }).then(function (b) { mutFinish(out, rows, b.R || [], performance.now() - t00, fast); });
   })();
 }
-function mutFinish(out, rows, base) {
+function mutFinish(out, rows, base, ms, fast) {
   {
     const surv = rows.filter(r => r.fails.length === 0).length, okBase = base.length > 0 && base.every(r => r.ok);
-    out.innerHTML = `<p class="${surv ? 'warn' : 'ok'}"><b>${rows.length - surv}/${rows.length} mutantes detectados</b>${surv ? ` · <b>${surv} sobreviven</b> (prueba débil)` : ''}</p>` +
+    out.innerHTML = `<p class="${surv ? 'warn' : 'ok'}"><b>${rows.length - surv}/${rows.length} mutantes detectados</b> <span class="small">(${(ms / 1000).toFixed(1)} s${fast ? ', modo rápido' : ''})</span>${surv ? ` · <b>${surv} sobreviven</b> (prueba débil)` : ''}</p>` +
       `<p class="${okBase ? 'ok' : 'bad'}">Motor restaurado: ${base.filter(r => r.ok).length}/${base.length} pruebas del motor superadas.</p>` +
-      rows.map(r => `<div class="test"><span class="${r.fails.length ? 'ok' : 'bad'}">${r.fails.length ? '✓' : '✗'}</span><span><b>${r.m.n}</b> <span class="small">(${r.m.d})</span><br><span class="small mono">${r.fails.length ? 'detectado por ' + r.fails.length + ' prueba(s): ' + r.fails.slice(0, 3).map(x => x.slice(0, 48)).join(' · ') + (r.fails.length > 3 ? ' …' : '') : 'SOBREVIVE: ninguna prueba falla'}</span></span></div>`).join('');
+      rows.map(r => `<div class="test"><span class="${r.fails.length ? 'ok' : 'bad'}">${r.fails.length ? '✓' : '✗'}</span><span><b>${r.m.n}</b> <span class="small">(${r.m.d})</span><br><span class="small mono">${r.fails.length ? (fast ? 'detectado; primera prueba que falla: ' : 'detectado por ' + r.fails.length + ' prueba(s): ') + r.fails.slice(0, 3).map(x => x.slice(0, 48)).join(' · ') + (r.fails.length > 3 ? ' …' : '') : 'SOBREVIVE: ninguna prueba falla'}</span></span></div>`).join('');
   }
 }
 
@@ -2908,6 +2952,12 @@ function testsRun() {
       R.push({ name: 'Interfaz: no hay identificadores (id) duplicados en la página', ok: dup.length === 0, detail: dup.length ? 'duplicados: ' + dup.join(', ') : Object.keys(ids).length + ' ids únicos' });
       { let okUI = true, det = ''; try { const k0 = TS.k; telReset(); for (let i = 0; i <= 7; i++) { if (!byId('ts_why').textContent.trim()) { okUI = false; det += `paso ${i} sin texto; `; } if (i < 7) telNext(); } telReset(); TS.k = k0; telRender(); } catch (e) { okUI = false; det = String(e && e.message || e); }
         R.push({ name: 'Interfaz: el teletransporte paso a paso muestra explicación en los 8 pasos sin errores', ok: okUI, detail: okUI ? '8/8 pasos con texto' : det }); }
+      { let okT = true, detT = ''; const sv = { f: byId('th_f').value, T: byId('th_T').value };
+        try { byId('th_f').value = '5'; byId('th_T').value = String(Math.log10(15)); thRun(); const o1 = byId('th_out').textContent; if (!/1\.1e-7/.test(o1) || !/-273\.135 °C/.test(o1) || !/hf\/k = 240\.0 mK/.test(o1)) { okT = false; detT += '15 mK: ' + o1.replace(/\n/g, ' | ') + '; '; }
+          byId('th_T').value = String(Math.log10(300000)); thRun(); const o2 = byId('th_out').textContent; if (!/ 49\.\d+ %|50\.0 %|49\.9 %/.test(o2) && !/ 5\d\.\d %/.test(o2) && !/ 4\d\.\d %/.test(o2)) { okT = false; detT += '300 K: ' + o2.replace(/\n/g, ' | ') + '; '; }
+        } catch (e) { okT = false; detT += String(e && e.message || e); }
+        byId('th_f').value = sv.f; byId('th_T').value = sv.T; try { thRun(); } catch (e) { }
+        R.push({ name: 'Interfaz: la tarjeta de temperatura da P(|1⟩) = 1,1·10⁻⁷ a 15 mK (−273,135 °C) y ≈ 50 % a 300 K', ok: okT, detail: okT ? '15 mK y 300 K correctos' : detT }); }
       { const sinSec = R.filter(r => !/^Interfaz:/.test(r.name) && !semOf(r.name)).map(r => r.name.slice(0, 40));
         R.push({ name: 'Interfaz: toda prueba del motor pertenece a una sección (semáforo completo)', ok: sinSec.length === 0, detail: sinSec.length ? 'sin sección: ' + sinSec.join(' | ') : 'todas asignadas' }); }
       { let okC = true, detC = ''; const sv = { n: CB.n, ops: CB.ops.slice(), view: CB.view, sel: byId('c_n').value };
@@ -3284,7 +3334,7 @@ let ENG_W = null, ENG_ID = 0; const ENG_Q = {};
 function engWorker() {
   if (ENG_W !== null) return ENG_W;
   try {
-    const src = byId('engine').textContent + '\nonmessage = function (e) { var m = e.data; try { if (m.cmd === "tests") postMessage({ id: m.id, R: runTests() }); else postMessage({ id: m.id, fails: mutOne(m.i) }); } catch (er) { postMessage({ id: m.id, err: String(er && er.message || er) }); } };';
+    const src = byId('engine').textContent + '\nonmessage = function (e) { var m = e.data; try { if (m.cmd === "tests") postMessage({ id: m.id, R: runTests() }); else postMessage({ id: m.id, fails: mutOne(m.i, m.fast) }); } catch (er) { postMessage({ id: m.id, err: String(er && er.message || er) }); } };';
     const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
     w.onmessage = e => { const q = ENG_Q[e.data.id]; if (q) { delete ENG_Q[e.data.id]; q.ok(e.data); } };
     w.onerror = () => { ENG_W = false; Object.keys(ENG_Q).forEach(k => { const q = ENG_Q[k]; delete ENG_Q[k]; q.fb(); }); };
@@ -3294,10 +3344,10 @@ function engWorker() {
 }
 function engCall(msg) {
   return new Promise(res => {
-    const id = ++ENG_ID, fb = () => setTimeout(() => { try { res(msg.cmd === 'tests' ? { R: runTests() } : { fails: mutOne(msg.i) }); } catch (er) { res({ err: String(er && er.message || er) }); } }, 0), w = engWorker();
+    const id = ++ENG_ID, fb = () => setTimeout(() => { try { res(msg.cmd === 'tests' ? { R: runTests() } : { fails: mutOne(msg.i, msg.fast) }); } catch (er) { res({ err: String(er && er.message || er) }); } }, 0), w = engWorker();
     if (!w) return fb();
     ENG_Q[id] = { ok: r => { clearTimeout(to); res(r); }, fb: () => { clearTimeout(to); fb(); } };
-    const to = setTimeout(() => { if (ENG_Q[id]) { delete ENG_Q[id]; ENG_W = false; fb(); } }, 8000);
+    const to = setTimeout(() => { if (ENG_Q[id]) { delete ENG_Q[id]; ENG_W = false; fb(); } }, 120000);   // margen amplio: un mutante ejecuta todo el autotest y en un móvil lento puede pasar de 8 s; pasarlo al hilo principal congelaría la pantalla
     w.postMessage(Object.assign({ id }, msg));
   });
 }
@@ -3316,7 +3366,7 @@ function wire() {
 }
 
 // ---------- init ----------
-[navInit, wire, grInit, vqeShow, noiseUI, djFill, gFill, gReset, q1render, q2render, chshRun, memRun, interfRun, bbRun, cbInit, bfCase, bfRun, telRender, rmEcho, rmIR, rmCon, petImg, petRand, hwRender, retoFill, mitoRender, rsaRender, h2RefRender, qftRender, stNv, stRand, repRender, shFill, rbLbl, tmLbl, twLbl, enRun, temaInit].forEach(function (fn) {
+[navInit, wire, grInit, vqeShow, noiseUI, thRun, djFill, gFill, gReset, q1render, q2render, chshRun, memRun, interfRun, bbRun, cbInit, bfCase, bfRun, telRender, rmEcho, rmIR, rmCon, petImg, petRand, hwRender, retoFill, mitoRender, rsaRender, h2RefRender, qftRender, stNv, stRand, repRender, shFill, rbLbl, tmLbl, twLbl, enRun, temaInit].forEach(function (fn) {
   try { fn(); } catch (e) { const b = byId('errbox'); b.style.display = 'block'; b.textContent += 'Fallo en ' + fn.name + ': ' + e.message + '\n'; }
 });
 (window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 2500 }); } : function (f) { setTimeout(f, 300); })(function () { try { testsRun(); } catch (e) { const b = byId('errbox'); b.style.display = 'block'; b.textContent += 'Fallo en testsRun: ' + e.message + '\n'; } });
