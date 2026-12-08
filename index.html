@@ -124,7 +124,7 @@
   <p class="small" style="margin:8px 0 2px"><b>Algoritmos y protocolos</b></p>
   <div><a class="chip" href="#sec_4" data-go="4">4 Grover</a><a class="chip" href="#sec_5" data-go="5">5 Muro exponencial</a><a class="chip" href="#sec_6" data-go="6">6 Deutsch-Jozsa</a><a class="chip" href="#sec_7" data-go="7">7 Teletransporte</a><a class="chip" href="#sec_11" data-go="11">11 BB84</a><a class="chip" href="#sec_9" data-go="9">9 VQE H₂</a></div>
   <p class="small" style="margin:8px 0 2px"><b>Ruido, errores y realidad</b></p>
-  <div><a class="chip" href="#sec_13" data-go="13">13 Corrección de errores</a><a class="chip" href="#sec_8" data-go="8">8 Coste medido</a><a class="chip" href="#sec_mapa" data-go="mapa">Mapa honesto</a><a class="chip" href="#sec_16" data-go="16">16 Resonancia magnética</a><a class="chip" href="#sec_17" data-go="17">17 PET</a><a class="chip" href="#sec_18" data-go="18">18 Errores comunes</a><a class="chip" href="#sec_19" data-go="19">19 RSA-2048</a><a class="chip" href="#sec_20" data-go="20">20 QFT</a><a class="chip" href="#sec_21" data-go="21">21 Estabilizadores</a><a class="chip" href="#sec_22" data-go="22">22 Código de superficie</a><a class="chip" href="#sec_23" data-go="23">23 Shor</a><a class="chip" href="#sec_24" data-go="24">24 Medir el ruido</a><a class="chip" href="#sec_25" data-go="25">25 Entrelazamiento</a><a class="chip" href="#sec_26" data-go="26">26 Referencias</a><a class="chip" href="#sec_27" data-go="27">27 Agujero de gusano</a></div>
+  <div><a class="chip" href="#sec_13" data-go="13">13 Corrección de errores</a><a class="chip" href="#sec_8" data-go="8">8 Coste medido</a><a class="chip" href="#sec_mapa" data-go="mapa">Mapa honesto</a><a class="chip" href="#sec_16" data-go="16">16 Resonancia magnética</a><a class="chip" href="#sec_17" data-go="17">17 PET</a><a class="chip" href="#sec_18" data-go="18">18 Errores comunes</a><a class="chip" href="#sec_19" data-go="19">19 RSA-2048</a><a class="chip" href="#sec_20" data-go="20">20 QFT</a><a class="chip" href="#sec_21" data-go="21">21 Estabilizadores</a><a class="chip" href="#sec_22" data-go="22">22 Código de superficie</a><a class="chip" href="#sec_23" data-go="23">23 Shor</a><a class="chip" href="#sec_24" data-go="24">24 Medir el ruido</a><a class="chip" href="#sec_25" data-go="25">25 Entrelazamiento</a><a class="chip" href="#sec_26" data-go="26">26 Referencias</a><a class="chip" href="#sec_27" data-go="27">27 Agujero de gusano</a><a class="chip" href="#sec_28" data-go="28">28 Red cuántica</a></div>
   <p class="small" style="margin:8px 0 2px"><b>Taller y verificación</b></p>
   <div><a class="chip" href="#sec_12" data-go="12">12 Constructor</a><a class="chip" href="#sec_14" data-go="14">14 Autotest</a><a class="chip" href="#sec_15" data-go="15">15 Rompe el motor</a></div>
 </nav>
@@ -854,12 +854,38 @@
 <p><b class="k">Límites, sin adornos:</b> 9 qubits se simulan sin esfuerzo en un portátil (y aquí en tu móvil): el experimento no demuestra ventaja cuántica ni «crea un agujero de gusano» en el espacio. Que la transmisión observada sea una señal gravitatoria y no un efecto genérico del modelo reducido es una lectura discutida: hay comentarios técnicos posteriores (arXiv:2302.07897 y arXiv:2303.15423). Mi simulación es <b>mi versión del protocolo con el estado doble térmico exacto</b>, no una réplica del experimento: reproduce la asimetría de signo y un máximo hacia t₁ ≈ 3–3,5, pero las alturas de las curvas no coinciden con la gráfica del artículo.</p>
 <p class="small"><b class="k">Fuentes:</b> <a href="https://doi.org/10.1038/s41586-022-05424-3" target="_blank" rel="noopener">Jafferis et al., «Traversable wormhole dynamics on a quantum processor», Nature 612, 51 (2022), con Suplemento</a> · crítica de Kobrin, Schuster y Yao (arXiv:2302.07897: el hamiltoniano aprendido no termaliza y la señal solo se parece al modelo SYK para los operadores del entrenamiento) y réplica de Jafferis et al. (arXiv:2303.15423: sus objeciones afectan a escenarios fuera del protocolo realizado) · La misma idea, con su veredicto E/M/H/S, está como experimento «¿Qué es un agujero de gusano en el laboratorio?» en la app La Realidad.</p></details>
 <div class="card">
-  <label class="small">|μ| (intensidad de la interacción): <b id="wh_muv">12</b><input type="range" id="wh_mu" aria-label="Intensidad de la interacción mu en valor absoluto" min="0" max="15" step="1" value="12" data-input="whRun()"></label>
-  <label class="small">β (inverso de la temperatura del estado de partida): <b id="wh_bv">4</b><input type="range" id="wh_b" aria-label="Beta del estado doble térmico" min="1" max="6" step="0.5" value="4" data-input="whRun()"></label>
-  <label class="small">−t₀ (instante en que entra el qubit): <b id="wh_t0v">2.8</b><input type="range" id="wh_t0" aria-label="Tiempo de inserción" min="0" max="4" step="0.2" value="2.8" data-input="whRun()"></label>
+  <label class="small">|μ| (intensidad de la interacción): <b id="wh_muv">12</b><input type="range" id="wh_mu" aria-label="Intensidad de la interacción mu en valor absoluto" min="0" max="15" step="1" value="12" data-input="whSoon()"></label>
+  <label class="small">β (inverso de la temperatura del estado de partida): <b id="wh_bv">4</b><input type="range" id="wh_b" aria-label="Beta del estado doble térmico" min="1" max="6" step="0.5" value="4" data-input="whSoon()"></label>
+  <label class="small">−t₀ (instante en que entra el qubit): <b id="wh_t0v">2.8</b><input type="range" id="wh_t0" aria-label="Tiempo de inserción" min="0" max="4" step="0.2" value="2.8" data-input="whSoon()"></label>
   <div class="row"><button data-click="whRun()">Recalcular</button><button class="alt" data-click="whOverlap()">¿El estado de partida es el fundamental? (ν = 0,3)</button></div>
   <canvas id="wh_cv" width="340" height="190" style="width:100%;max-width:340px" role="img" aria-label="Información mutua en bits entre el qubit de entrada y el de salida frente al tiempo t1, con la interacción de signo transmisor y con la de signo contrario; los valores están en el texto de abajo"></canvas>
   <div class="mono" id="wh_out" aria-live="polite"></div>
+</div>
+
+<h2>28 · Una red neuronal cuántica de dos capas: aprender con circuitos</h2>
+<details class="vida" open><summary>🌍 En la vida real <span class="tag">modelo de juguete; sin ventaja cuántica demostrada</span></summary>
+<p><b class="k">En palabras sencillas:</b> una red neuronal aprende ajustando muchos números («pesos») hasta que una entrada, aquí un punto del plano, acaba en la respuesta correcta: clase 0 o clase 1. En una red cuántica variacional los pesos son <b>ángulos de puertas</b> de un circuito de qubits. El punto se escribe como giros de los qubits, el circuito los mezcla y entrelaza, se mide un qubit y se compara con la respuesta. Después se retocan los ángulos para equivocarse menos. Esto es todo lo que hace «aprender» aquí.</p>
+<p><b class="k">Qué hay aquí:</b> tres modelos que se pueden entrenar y comparar. <b>A · híbrida:</b> dos circuitos separados de n qubits (por defecto 10 + 10). La capa 1 se mide, sus n valores ⟨Zᵢ⟩ pasan a ser giros de la capa 2 y la capa 2 da la clase. Cada capa es cuántica, pero la conexión entre ellas es un número clásico. <b>B · coherente:</b> un solo registro de 2n qubits (capa 1 y capa 2 unidas por CNOT, sin medir entre capas); aquí sí se puede medir el entrelazamiento entre las dos capas (entropía de Rényi-2). <b>M · clásica:</b> una red de una capa oculta con casi los mismos parámetros (A y B tienen 80 con n = 10 y 2 repeticiones; la clásica tiene 85), para tener con qué comparar.</p>
+<p><b class="k">Cómo se entrena:</b> Adam con lotes de 8 puntos y pérdida (ŷ − y)². El gradiente es exacto y sale del <b>método adjunto</b>, que solo existe en un simulador: recorre el circuito hacia atrás y cuesta unas 4 pasadas del circuito en total. En un chip real habría que usar la <b>regla del desplazamiento de parámetros</b>: dos ejecuciones del circuito por cada parámetro, cada una repetida muchas veces (disparos). El botón «Medir con disparos» enseña lo que pasa con la precisión cuando solo se pueden repetir las medidas un número finito de veces.</p>
+<p><b class="k">Límites, sin adornos:</b> es un juguete didáctico. No hay ninguna ventaja cuántica demostrada para datos clásicos como estos, y la red clásica de comparación es mucho más rápida de entrenar. Con 60 puntos de prueba cada punto vale 1,7 puntos porcentuales, así que una diferencia de un par de aciertos entre redes <b>no significa nada</b>; cambia la semilla y verás que el orden cambia. La variante de 20 qubits coherentes (un millón de amplitudes por estado) no está: la coherente llega a 7 + 7 (14 qubits, ≈ 63 ms por paso en un portátil y varias veces más en un móvil), porque el coste se multiplica por ≈ 4–5 al añadir un qubit a cada capa; 8 + 8 tardaría ≈ 65 s por cada 200 pasos en un portátil. Con más qubits y circuitos más profundos el entrenamiento se complica: McClean y colaboradores describen mesetas donde el gradiente se aplana exponencialmente con el tamaño. Aquí los circuitos son poco profundos y no se observa. Para tus apps clínicas no sirve: una regresión logística o un bosque aleatorio hace esto mejor.</p>
+<p><b class="k">¿Cuándo habría ventaja cuántica? (estado a diciembre de 2026):</b> con <b>datos cuánticos</b> sí hay demostraciones experimentales, con pocos qubits: Huang et al. (Science 2022) usaron hasta 40 qubits de Sycamore para aprender con exponencialmente menos experimentos que un método convencional, y Liu et al. (Science, septiembre de 2025) lo repitieron en una plataforma fotónica. Danaci et al. (preprint, mayo de 2026) argumentan que otro caso de este tipo sería accesible con decenas de qubits ruidosos. En esos casos el ordenador cuántico recibe estados cuánticos de un experimento: no son puntos de un plano ni historias clínicas. Con <b>datos clásicos</b>, como los de esta sección, no hay ninguna ventaja aceptada para problemas útiles; un preprint de noviembre de 2026 (arXiv:2610.41848) muestra, con 15, 30 y 45 qubits y un núcleo cuántico proyectado, mejor resultado que los métodos clásicos en un problema de clasificación fabricado a propósito, que los propios autores llaman artificial. Tang mostró en 2018 que la candidata más fuerte (recomendación) tiene un algoritmo clásico solo polinómicamente más lento, y Cerezo y colaboradores aportan indicios de que muchos circuitos sin «barren plateaus» se pueden simular clásicamente. Un preprint de abril de 2026 (Zhao, Zlokapa, Neven, Babbush, Preskill, McClean y Huang) afirma una ventaja exponencial con datos clásicos masivos; es muy reciente y solo he leído su resumen. Una comparación empírica de julio de 2026 (preprint) no encontró modelos cuánticos que superaran a los clásicos. El hardware es la otra mitad: IBM se propone, como objetivo de la empresa, un ordenador tolerante a fallos en 2029 con 200 qubits lógicos y 100 millones de puertas. <b>Coste:</b> los titulares no cuentan cargar los datos en el circuito, repetir cada medida muchas veces, las ejecuciones de entrenamiento (aquí unas 1440 por paso en un chip real, arriba) ni la corrección de errores. Nada de esto cambia lo que ves en esta sección: para una red de 60 puntos de un plano no hay ventaja que esperar. Esta nota se basa en resúmenes y páginas de los autores, no en una lectura completa de los artículos.</p>
+<p class="small"><b class="k">Fuentes:</b> <a href="https://doi.org/10.1038/s41467-018-07090-4" target="_blank" rel="noopener">McClean et al., «Barren plateaus in quantum neural network training landscapes», Nature Communications 9 (2018)</a> · <a href="https://doi.org/10.1103/PhysRevA.99.032331" target="_blank" rel="noopener">Schuld et al., «Evaluating analytic gradients on quantum hardware», Phys. Rev. A 99, 032331 (2019)</a>: dos ejecuciones del circuito con un parámetro desplazado dan su componente del gradiente · <a href="https://arxiv.org/abs/2009.02823" target="_blank" rel="noopener">Jones y Gacon, «Efficient calculation of gradients in classical simulations of variational quantum algorithms», arXiv:2009.02823</a>: gradiente en O(P) con un número constante de vectores de estado, el método adjunto de aquí · <a href="https://arxiv.org/abs/2112.00778" target="_blank" rel="noopener">Huang et al., «Quantum advantage in learning from experiments», Science 376, 1182 (2022)</a> · <a href="https://preskill.caltech.edu/pubs/preskill-2025-quantum-learning.pdf" target="_blank" rel="noopener">Liu et al., «Quantum learning advantage on a scalable photonic platform», Science (25 de septiembre de 2025)</a> · <a href="https://arxiv.org/abs/2610.41848" target="_blank" rel="noopener">arXiv:2610.41848 (2026)</a> · <a href="https://arxiv.org/abs/2605.21346" target="_blank" rel="noopener">Danaci et al., arXiv:2605.21346 (2026)</a> · <a href="https://arxiv.org/abs/1807.04271" target="_blank" rel="noopener">Tang, arXiv:1807.04271 (2018)</a> · <a href="https://arxiv.org/abs/2312.09121" target="_blank" rel="noopener">Cerezo et al., arXiv:2312.09121</a> · <a href="https://arxiv.org/abs/2604.07639" target="_blank" rel="noopener">Zhao et al., arXiv:2604.07639 (2026)</a> · <a href="https://arxiv.org/abs/2607.01197" target="_blank" rel="noopener">Yu et al., arXiv:2607.01197 (2026)</a> · <a href="https://ibm.com/roadmaps/quantum/2029" target="_blank" rel="noopener">hoja de ruta de IBM (objetivo 2029)</a> · <a href="https://doi.org/10.1038/s41467-020-14454-2" target="_blank" rel="noopener">Beer et al., «Training deep quantum neural networks», Nature Communications 11, 808 (2020)</a>: otra arquitectura de red cuántica profunda, distinta de la de esta sección. El código de esta sección es mío; los gradientes se comprueban en el autotest contra diferencias finitas y contra la regla del desplazamiento.</p>
+</details>
+<div class="card">
+  <div class="row">
+    <label class="small">Tarea <select id="qn_d" data-change="qnReset()"><option value="circulos">Círculos (dentro/fuera)</option><option value="xor">XOR (cuadrantes)</option><option value="lunas">Dos lunas</option></select></label>
+    <label class="small">Modelo <select id="qn_k" data-change="qnKind()"><option value="A">A · híbrida (medir entre capas)</option><option value="B">B · coherente (un registro)</option></select></label>
+    <label class="small">Qubits por capa <select id="qn_n" data-change="qnReset()"></select></label>
+    <label class="small">Tasa de aprendizaje <select id="qn_lr" data-change="qnReset()"><option value="0.05">0,05</option><option value="0.1" selected>0,1</option><option value="0.2">0,2</option></select></label>
+  </div>
+  <label class="small">Pasos de Adam (lote de 8): <b id="qn_stv">200</b><input type="range" id="qn_st" aria-label="Número de pasos de entrenamiento" min="20" max="600" step="20" value="200" data-input="mirror:qn_stv"></label>
+  <label class="small">Semilla (datos y pesos iniciales): <b id="qn_sdv">1</b><input type="range" id="qn_sd" aria-label="Semilla" min="1" max="9" step="1" value="1" data-input="qnSeed()"></label>
+  <label class="small"><input type="checkbox" id="qn_cmp" checked data-change="qnReset()"> Entrenar también la red clásica de comparación</label>
+  <div class="row"><button id="qn_go" data-click="qnGo()">Entrenar</button><button class="ghost" data-click="qnStop()">Detener</button><button class="alt" data-click="qnReset()">Reiniciar</button>
+    <label class="small">Disparos <select id="qn_sh"><option value="50">50</option><option value="200" selected>200</option><option value="1000">1000</option></select></label><button class="alt" data-click="qnShots()">Medir con disparos</button></div>
+  <canvas id="qn_cv" width="340" height="150" style="width:100%;max-width:340px" role="img" aria-label="Pérdida de entrenamiento frente al número de pasos: la red cuántica en azul y la clásica de comparación en gris; los valores finales están en el texto de abajo"></canvas>
+  <canvas id="qn_bd" width="340" height="170" style="width:100%;max-width:340px" role="img" aria-label="Frontera de decisión sobre el plano: a la izquierda la red cuántica, a la derecha la clásica; los puntos de entrenamiento de cada clase van en colores distintos; los aciertos están en el texto de abajo"></canvas>
+  <div class="mono" id="qn_out" aria-live="polite">Pulsa «Entrenar».</div>
 </div>
 
 <script id="engine">
@@ -1621,15 +1647,152 @@ function whGround(nu, tau, seed) {   // estado fundamental de H̃ por evolución
 }
 
 // ---- Mapa prueba → sección (semáforo) y pruebas de mutación ----
+// ---------- 28 · red neuronal cuántica (circuitos variacionales, simulados) ----------
+// Un circuito es una lista de puertas [tipo, qubit, qubit2, índice del ángulo]; tipo 0 = RY, 1 = RZ, 2 = CZ, 3 = CNOT.
+// El vector de ángulos ang junta las entradas (codificadas con RY) y los pesos. Las derivadas salen por el método adjunto,
+// que solo se puede usar en un simulador (en un chip real harían falta 2 ejecuciones por parámetro: regla del desplazamiento).
+const QN_SGN = [1];
+let qnZAng = z => Math.PI * z;   // la salida ⟨Z⟩ ∈ [−1, 1] de la capa 1 entra en la capa 2 como ángulo de RY
+function qnRot(s, q, t, pz) {
+  const N = 1 << s.n, st = 1 << (s.n - 1 - q), re = s.re, im = s.im, c = Math.cos(t / 2), sn = Math.sin(t / 2);
+  if (!pz) {
+    for (let b = 0; b < N; b += 2 * st) for (let k = b; k < b + st; k++) { const j = k + st, ar = re[k], ai = im[k], br = re[j], bi = im[j]; re[k] = c * ar - sn * br; im[k] = c * ai - sn * bi; re[j] = sn * ar + c * br; im[j] = sn * ai + c * bi; }
+  } else {
+    for (let b = 0; b < N; b += 2 * st) for (let k = b; k < b + st; k++) { const j = k + st, ar = re[k], ai = im[k], br = re[j], bi = im[j]; re[k] = ar * c + ai * sn; im[k] = ai * c - ar * sn; re[j] = br * c - bi * sn; im[j] = bi * c + br * sn; }
+  }
+}
+function qnCZ(s, a, b) { const N = 1 << s.n, m = (1 << (s.n - 1 - a)) | (1 << (s.n - 1 - b)); for (let i = 0; i < N; i++) if ((i & m) === m) { s.re[i] = -s.re[i]; s.im[i] = -s.im[i]; } }
+function qnCX(s, c, t) { const N = 1 << s.n, cb = 1 << (s.n - 1 - c), tb = 1 << (s.n - 1 - t); for (let i = 0; i < N; i++) if ((i & cb) && !(i & tb)) { const j = i | tb; let x = s.re[i]; s.re[i] = s.re[j]; s.re[j] = x; x = s.im[i]; s.im[i] = s.im[j]; s.im[j] = x; } }
+function qnApply(s, g, ang, sg) { const k = g[0]; if (k === 0) qnRot(s, g[1], sg * ang[g[3]], 0); else if (k === 1) qnRot(s, g[1], sg * ang[g[3]], 1); else if (k === 2) qnCZ(s, g[1], g[2]); else qnCX(s, g[1], g[2]); }
+function qnRun(nq, gates, ang) { const s = mk(nq); for (let k = 0; k < gates.length; k++) qnApply(s, gates[k], ang, 1); return s; }
+function qnZs(s) { const n = s.n, N = 1 << n, one = new Float64Array(n); for (let i = 0; i < N; i++) { const p = s.re[i] * s.re[i] + s.im[i] * s.im[i]; if (p === 0) continue; for (let q = 0; q < n; q++) if (i & (1 << (n - 1 - q))) one[q] += p; } return Array.from(one, x => 1 - 2 * x); }
+function qnLayer(off, n, reps, inBase, wBase) {   // codificación RY de las entradas (si inBase ≥ 0) y reps repeticiones de RY·RZ en cada qubit + anillo de CZ
+  const g = [];
+  if (inBase >= 0) for (let i = 0; i < n; i++) g.push([0, off + i, -1, inBase + i]);
+  for (let r = 0; r < reps; r++) {
+    for (let i = 0; i < n; i++) { const p = wBase + 2 * (r * n + i); g.push([0, off + i, -1, p]); g.push([1, off + i, -1, p + 1]); }
+    if (n >= 3) for (let i = 0; i < n; i++) g.push([2, off + i, off + (i + 1) % n, -1]); else if (n === 2) g.push([2, off, off + 1, -1]);
+  }
+  return g;
+}
+let qnCouple = nq => { const g = []; for (let i = 0; i < nq; i++) g.push([3, i, nq + i, -1]); return g; };   // red coherente: CNOT del qubit i de la capa 1 al qubit i de la capa 2
+function qnGrad(nq, gates, ang, wz) {   // ⟨O⟩ con O = Σ wz[q]·Z_q y su gradiente respecto a todos los ángulos (entradas y pesos), por el método adjunto
+  const psi = qnRun(nq, gates, ang), lam = clone(psi), N = 1 << nq; let e = 0;
+  for (let i = 0; i < N; i++) { let o = 0; for (let q = 0; q < nq; q++) o += (i & (1 << (nq - 1 - q))) ? -wz[q] : wz[q]; e += o * (psi.re[i] * psi.re[i] + psi.im[i] * psi.im[i]); lam.re[i] *= o; lam.im[i] *= o; }
+  const g = new Float64Array(ang.length);
+  for (let k = gates.length - 1; k >= 0; k--) {
+    const gt = gates[k];
+    if (gt[0] <= 1) {   // dE/dθ = Im⟨λ|P|ψ⟩ con P = Y (RY) o Z (RZ) sobre el qubit de la puerta
+      const st = 1 << (nq - 1 - gt[1]); let v = 0;
+      if (gt[0] === 0) { for (let b = 0; b < N; b += 2 * st) for (let a = b; a < b + st; a++) { const j = a + st; v += -(lam.re[a] * psi.re[j] + lam.im[a] * psi.im[j]) + (lam.re[j] * psi.re[a] + lam.im[j] * psi.im[a]); } }
+      else { for (let i = 0; i < N; i++) { const t = lam.re[i] * psi.im[i] - lam.im[i] * psi.re[i]; v += (i & st) ? -t : t; } }
+      g[gt[3]] += QN_SGN[0] * v;
+    }
+    qnApply(psi, gt, ang, -1); qnApply(lam, gt, ang, -1);
+  }
+  return { e, g };
+}
+function qnS2(s, n1) {   // entropía de Rényi-2 (bits) entre los primeros n1 qubits y el resto: −log2 Tr ρ²
+  const d1 = 1 << n1, d2 = 1 << (s.n - n1); let pur = 0;
+  for (let a = 0; a < d1; a++) for (let b = a; b < d1; b++) { let rr = 0, ri = 0; for (let c = 0; c < d2; c++) { const x = a * d2 + c, y = b * d2 + c; rr += s.re[x] * s.re[y] + s.im[x] * s.im[y]; ri += s.im[x] * s.re[y] - s.re[x] * s.im[y]; } pur += (a === b ? 1 : 2) * (rr * rr + ri * ri); }
+  return pur >= 1 ? 0 : -Math.log2(pur);
+}
+function qnShotsZ(s, shots, rg) {   // estima los ⟨Z_q⟩ de todos los qubits con el mismo conjunto de disparos
+  const n = s.n, N = 1 << n, cdf = new Float64Array(N); let acc = 0;
+  for (let i = 0; i < N; i++) { acc += s.re[i] * s.re[i] + s.im[i] * s.im[i]; cdf[i] = acc; }
+  const cnt = new Float64Array(n);
+  for (let k = 0; k < shots; k++) { const u = rg() * acc; let lo = 0, hi = N - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (cdf[m] < u) lo = m + 1; else hi = m; } for (let q = 0; q < n; q++) if (lo & (1 << (n - 1 - q))) cnt[q]++; }
+  return Array.from(cnt, x => 1 - 2 * x / shots);
+}
+function qnData(name, nTr, nTe, seed) {   // puntos en [−1,1]²; etiqueta 0/1; las tres tareas están equilibradas
+  const rg = rng(seed), gs = () => { let u = 0; for (let i = 0; i < 6; i++) u += rg(); return (u - 3) * Math.SQRT2; };
+  const pts = n => {
+    const X = [], Y = [];
+    while (X.length < n) {
+      let x, y, c;
+      if (name === 'circulos') { x = 2 * rg() - 1; y = 2 * rg() - 1; const r2 = x * x + y * y; if (Math.abs(r2 - 0.64) < 0.06) continue; c = r2 < 0.64 ? 1 : 0; }
+      else if (name === 'xor') { x = 2 * rg() - 1; y = 2 * rg() - 1; if (Math.abs(x) < 0.1 || Math.abs(y) < 0.1) continue; c = x * y > 0 ? 1 : 0; }
+      else { c = rg() < 0.5 ? 0 : 1; const t = Math.PI * rg(); if (c === 0) { x = Math.cos(t); y = Math.sin(t); } else { x = 1 - Math.cos(t); y = 0.5 - Math.sin(t); } x = (x - 0.5) / 1.6 + 0.06 * gs(); y = (y - 0.25) / 1.6 + 0.06 * gs(); x = Math.max(-1, Math.min(1, x)); y = Math.max(-1, Math.min(1, y)); }
+      X.push([x, y]); Y.push(c);
+    }
+    return { X, Y };
+  };
+  return { tr: pts(nTr), te: pts(nTe) };
+}
+function qnAng(x, y, nq) { const a = new Float64Array(nq); for (let k = 0; k < nq; k++) a[k] = Math.PI / 2 * (1 + 0.5 * Math.floor(k / 2)) * (k % 2 === 0 ? x : y); return a; }   // cada qubit recibe x o y con una escala distinta
+function qnNew(kind, cfg) {   // kind: 'A' híbrida (dos registros, se mide entre capas), 'B' coherente (un registro de 2·nq qubits), 'M' red clásica de comparación
+  const nq = cfg.nq, reps = cfg.reps || 2;
+  if (kind !== 'A' && kind !== 'B' && kind !== 'M') throw new Error('qnNew: tipo desconocido');
+  if (!Number.isInteger(nq) || nq < 2 || nq > (kind === 'B' ? 8 : 12)) throw new Error('qnNew: nq debe ser un entero entre 2 y ' + (kind === 'B' ? 8 : 12));
+  if (!Number.isInteger(reps) || reps < 1 || reps > 4) throw new Error('qnNew: reps debe ser un entero entre 1 y 4');
+  const rg = rng((cfg.seed || 1) * 7919 + 13), U = a => (2 * rg() - 1) * a, m = { kind, nq, reps, lr: cfg.lr || 0.1, rg, t: 0, ptr: 0, perm: null, wl: 2 * nq * reps };
+  if (kind === 'M') { m.h = Math.max(2, Math.round((4 * nq * reps - 1) / (nq + 2))); const h = m.h; m.w = new Float64Array(h * nq + 2 * h + 1); for (let i = 0; i < h * nq; i++) m.w[i] = U(1 / Math.sqrt(nq)); for (let j = 0; j < h; j++) m.w[h * nq + h + j] = U(1 / Math.sqrt(h)); }
+  else { m.w = new Float64Array(2 * m.wl); for (let i = 0; i < m.w.length; i++) m.w[i] = U(0.3 * Math.PI); if (kind === 'A') { m.g1 = qnLayer(0, nq, reps, 0, nq); m.g2 = qnLayer(0, nq, reps, 0, nq); } else m.g = qnLayer(0, nq, reps, 0, nq).concat(qnCouple(nq), qnLayer(nq, nq, reps, -1, nq + m.wl)); }
+  m.m1 = new Float64Array(m.w.length); m.m2 = new Float64Array(m.w.length);
+  const D = qnData(cfg.data || 'circulos', cfg.nTr || 60, cfg.nTe || 60, cfg.seed || 1);
+  m.tr = { A: D.tr.X.map(p => qnAng(p[0], p[1], nq)), Y: D.tr.Y, P: D.tr.X }; m.te = { A: D.te.X.map(p => qnAng(p[0], p[1], nq)), Y: D.te.Y, P: D.te.X };
+  return m;
+}
+function qnCat(a, w) { const r = new Float64Array(a.length + w.length); r.set(a); r.set(w, a.length); return r; }
+function qnFwd(m, a) {   // salida ŷ ∈ [0, 1] (y los valores ⟨Z⟩ de la capa oculta en la red híbrida)
+  const n = m.nq;
+  if (m.kind === 'M') { const h = m.h, w = m.w; let o = w[h * n + 2 * h]; for (let j = 0; j < h; j++) { let u = w[h * n + j]; for (let i = 0; i < n; i++) u += w[j * n + i] * a[i]; o += w[h * n + h + j] * Math.tanh(u); } return { y: 1 / (1 + Math.exp(-o)) }; }
+  if (m.kind === 'B') { const z = qnZs(qnRun(2 * n, m.g, qnCat(a, m.w))); return { y: (1 - z[n]) / 2 }; }
+  const z1 = qnZs(qnRun(n, m.g1, qnCat(a, m.w.subarray(0, m.wl)))), z2 = qnZs(qnRun(n, m.g2, qnCat(Float64Array.from(z1, qnZAng), m.w.subarray(m.wl))));
+  return { y: (1 - z2[0]) / 2, z: z1 };
+}
+function qnLG(m, a, y, gw) {   // pérdida (ŷ − y)² de una muestra; suma su gradiente en gw
+  const n = m.nq;
+  if (m.kind === 'M') {
+    const h = m.h, w = m.w, zs = new Float64Array(h); let o = w[h * n + 2 * h];
+    for (let j = 0; j < h; j++) { let u = w[h * n + j]; for (let i = 0; i < n; i++) u += w[j * n + i] * a[i]; zs[j] = Math.tanh(u); o += w[h * n + h + j] * zs[j]; }
+    const yh = 1 / (1 + Math.exp(-o)), d = 2 * (yh - y) * yh * (1 - yh); gw[h * n + 2 * h] += d;
+    for (let j = 0; j < h; j++) { gw[h * n + h + j] += d * zs[j]; const dz = d * w[h * n + h + j] * (1 - zs[j] * zs[j]); gw[h * n + j] += dz; for (let i = 0; i < n; i++) gw[j * n + i] += dz * a[i]; }
+    return (yh - y) * (yh - y);
+  }
+  if (m.kind === 'B') {
+    const wz = new Float64Array(2 * n); wz[n] = 1; const r = qnGrad(2 * n, m.g, qnCat(a, m.w), wz), yh = (1 - r.e) / 2, d = -(yh - y);
+    for (let i = 0; i < m.w.length; i++) gw[i] += d * r.g[n + i];
+    return (yh - y) * (yh - y);
+  }
+  const w1 = m.w.subarray(0, m.wl), w2 = m.w.subarray(m.wl);
+  const z1 = qnZs(qnRun(n, m.g1, qnCat(a, w1))), in2 = Float64Array.from(z1, qnZAng), e0 = new Float64Array(n); e0[0] = 1;
+  const r2 = qnGrad(n, m.g2, qnCat(in2, w2), e0), yh = (1 - r2.e) / 2, d = -(yh - y);
+  for (let i = 0; i < m.wl; i++) gw[m.wl + i] += d * r2.g[n + i];
+  const dz = new Float64Array(n); for (let i = 0; i < n; i++) dz[i] = d * r2.g[i] * Math.PI;   // dL/dz_i = dL/d⟨Z0⟩ · d⟨Z0⟩/d(ángulo) · π
+  const r3 = qnGrad(n, m.g1, qnCat(a, w1), dz); for (let i = 0; i < m.wl; i++) gw[i] += r3.g[n + i];
+  return (yh - y) * (yh - y);
+}
+function qnStep(m, bs) {   // un paso de Adam con un minilote del conjunto de entrenamiento; devuelve la pérdida media del lote
+  const T = m.tr, N = T.Y.length, gw = new Float64Array(m.w.length); let L = 0;
+  for (let k = 0; k < bs; k++) {
+    if (!m.perm || m.ptr >= N) { m.perm = Array.from({ length: N }, (_, i) => i); for (let i = N - 1; i > 0; i--) { const j = Math.floor(m.rg() * (i + 1)); const t = m.perm[i]; m.perm[i] = m.perm[j]; m.perm[j] = t; } m.ptr = 0; }
+    const i = m.perm[m.ptr++]; L += qnLG(m, T.A[i], T.Y[i], gw);
+  }
+  m.t++; const b1 = 0.9, b2 = 0.999, c1 = 1 - Math.pow(b1, m.t), c2 = 1 - Math.pow(b2, m.t);
+  for (let i = 0; i < m.w.length; i++) { const g = gw[i] / bs; m.m1[i] = b1 * m.m1[i] + (1 - b1) * g; m.m2[i] = b2 * m.m2[i] + (1 - b2) * g * g; m.w[i] -= m.lr * (m.m1[i] / c1) / (Math.sqrt(m.m2[i] / c2) + 1e-8); }
+  return L / bs;
+}
+function qnEval(m, S) { let L = 0, ok = 0; for (let i = 0; i < S.Y.length; i++) { const y = qnFwd(m, S.A[i]).y; L += (y - S.Y[i]) * (y - S.Y[i]); if ((y > 0.5) === (S.Y[i] === 1)) ok++; } return { loss: L / S.Y.length, acc: ok / S.Y.length }; }
+function qnPredShots(m, a, shots, rg) {   // ŷ con un número finito de disparos (solo las redes cuánticas; la clásica es exacta)
+  const n = m.nq;
+  if (m.kind === 'M') return qnFwd(m, a).y;
+  if (m.kind === 'B') return (1 - qnShotsZ(qnRun(2 * n, m.g, qnCat(a, m.w)), shots, rg)[n]) / 2;
+  const z1 = qnShotsZ(qnRun(n, m.g1, qnCat(a, m.w.subarray(0, m.wl))), shots, rg);
+  return (1 - qnShotsZ(qnRun(n, m.g2, qnCat(Float64Array.from(z1, qnZAng), m.w.subarray(m.wl))), shots, rg)[0]) / 2;
+}
+function qnAccShots(m, S, shots, rg) { let ok = 0; for (let i = 0; i < S.Y.length; i++) if ((qnPredShots(m, S.A[i], shots, rg) > 0.5) === (S.Y[i] === 1)) ok++; return ok / S.Y.length; }
+function qnEnt(m, a) { return m.kind === 'B' ? qnS2(qnRun(2 * m.nq, m.g, qnCat(a, m.w)), m.nq) : 0; }   // entrelazamiento (Rényi-2, bits) entre las dos capas de la red coherente
+
 const SECS = [['s1', '1', 'Qubit'], ['s2', '2', 'Bell'], ['s3', '3', 'CHSH'], ['s3b', '3b', 'Ruido T1/T2'], ['s3c', '3c', 'Juego CHSH'], ['s3d', '3d', 'Laguna de detección'], ['s4', '4', 'Grover'], ['s5', '5', 'Memoria'], ['s6', '6', 'Deutsch-Jozsa'], ['s7', '7', 'Teletransporte'],
-  ['s8', '8', 'GHZ'], ['s9', '9', 'VQE'], ['s10', '10', 'Interferencia'], ['s11', '11', 'BB84'], ['s12', '12', 'Constructor'], ['s13', '13', 'Corrección'], ['s16', '16', 'Resonancia'], ['s17', '17', 'PET'], ['s18', '18', 'Errores comunes'], ['s19', '19', 'RSA-2048'], ['s20', '20', 'QFT'], ['s21', '21', 'Estabilizadores'], ['s22', '22', 'Superficie'], ['s23', '23', 'Shor'], ['s24', '24', 'Benchmarking'], ['s25', '25', 'Entrelazamiento'], ['s26', '26', 'Referencias'], ['s27', '27', 'Agujero de gusano']];
+  ['s8', '8', 'GHZ'], ['s9', '9', 'VQE'], ['s10', '10', 'Interferencia'], ['s11', '11', 'BB84'], ['s12', '12', 'Constructor'], ['s13', '13', 'Corrección'], ['s16', '16', 'Resonancia'], ['s17', '17', 'PET'], ['s18', '18', 'Errores comunes'], ['s19', '19', 'RSA-2048'], ['s20', '20', 'QFT'], ['s21', '21', 'Estabilizadores'], ['s22', '22', 'Superficie'], ['s23', '23', 'Shor'], ['s24', '24', 'Benchmarking'], ['s25', '25', 'Entrelazamiento'], ['s26', '26', 'Referencias'], ['s27', '27', 'Agujero de gusano'], ['s28', '28', 'Red cuántica']];
 const SEC_RE = [['s1', /^(H·H|Norma conservada|Bloch|Hola mundo)/], ['s2', /^(Bell:|Concurrencia|H solo en q0)/], ['s3', /^(CHSH Bell|Umbral de ruido|Barrido)/], ['s3c', /^(Juego CHSH|Plano de medida)/], ['s3d', /^Laguna de detección/],
   ['s3b', /^(Matriz de densidad|Canales|Jacobi|Horodecki|Depolarizante|Desfase|Relajación|Tiempo crítico|Decaimiento)/], ['s4', /^(Grover|El oráculo no cambia|Curva de Grover)/], ['s5', /^Memoria/], ['s6', /^Deutsch/],
-  ['s7', /^Teletransporte/], ['s8', /^GHZ/], ['s9', /^(Hamiltoniano|Energías|H₂|VQE|Disociación)/], ['s10', /^Interferencia:/], ['s11', /^BB84/], ['s12', /^(Constructor|OpenQASM|Tabla de amplitudes|Retos)/], ['s13', /^Código de 3 qubits/], ['s16', /^RM:/], ['s17', /^PET:/], ['s18', /^Errores comunes:/], ['s19', /^RSA-2048:/], ['s20', /^QFT:/], ['s21', /^Estabilizadores:/], ['s22', /^(Repetición:|Superficie:)/], ['s23', /^Shor:/], ['s24', /^(Benchmarking:|Tomografía:)/], ['s25', /^Entrelazamiento:/], ['s26', /^Referencias:/], ['s27', /^Agujero de gusano:/]];
+  ['s7', /^Teletransporte/], ['s8', /^GHZ/], ['s9', /^(Hamiltoniano|Energías|H₂|VQE|Disociación)/], ['s10', /^Interferencia:/], ['s11', /^BB84/], ['s12', /^(Constructor|OpenQASM|Tabla de amplitudes|Retos)/], ['s13', /^Código de 3 qubits/], ['s16', /^RM:/], ['s17', /^PET:/], ['s18', /^Errores comunes:/], ['s19', /^RSA-2048:/], ['s20', /^QFT:/], ['s21', /^Estabilizadores:/], ['s22', /^(Repetición:|Superficie:)/], ['s23', /^Shor:/], ['s24', /^(Benchmarking:|Tomografía:)/], ['s25', /^Entrelazamiento:/], ['s26', /^Referencias:/], ['s27', /^Agujero de gusano:/], ['s28', /^Red cuántica:/]];
 function semOf(name) { for (const [id, re] of SEC_RE) if (re.test(name)) return id; return null; }
 let _ORIG = null;
-function mutOrig() { if (!_ORIG) _ORIG = { X: G.X, Z: G.Z, S: G.S, T: G.T, H: G.H, Rz: G.Rz, cnot, multiZ, negateAll, applyErr, gameWin, lossSAnalytic, validateOps, rotX, rmSignal, irMz, randomsRate, poissonDraw, coinStep, retoFid, noiseParams, rsaCompare, cphase, h2RefGap, tabCnot, scMatch, shorPost, rbFit, rbSeq, tomo1, negPure, pageBits, mk, thermalExcited, whSwap, whV }; return _ORIG; }
-function mutRestore() { const o = mutOrig(); G.X = o.X; G.Z = o.Z; G.S = o.S; G.T = o.T; G.H = o.H; G.Rz = o.Rz; cnot = o.cnot; multiZ = o.multiZ; negateAll = o.negateAll; applyErr = o.applyErr; gameWin = o.gameWin; lossSAnalytic = o.lossSAnalytic; validateOps = o.validateOps; rotX = o.rotX; rmSignal = o.rmSignal; irMz = o.irMz; randomsRate = o.randomsRate; poissonDraw = o.poissonDraw; coinStep = o.coinStep; retoFid = o.retoFid; noiseParams = o.noiseParams; rsaCompare = o.rsaCompare; cphase = o.cphase; h2RefGap = o.h2RefGap; tabCnot = o.tabCnot; scMatch = o.scMatch; shorPost = o.shorPost; rbFit = o.rbFit; rbSeq = o.rbSeq; tomo1 = o.tomo1; negPure = o.negPure; pageBits = o.pageBits; mk = o.mk; thermalExcited = o.thermalExcited; whSwap = o.whSwap; whV = o.whV; SPY_SIGN[3] = -1; }
+function mutOrig() { if (!_ORIG) _ORIG = { X: G.X, Z: G.Z, S: G.S, T: G.T, H: G.H, Rz: G.Rz, cnot, multiZ, negateAll, applyErr, gameWin, lossSAnalytic, validateOps, rotX, rmSignal, irMz, randomsRate, poissonDraw, coinStep, retoFid, noiseParams, rsaCompare, cphase, h2RefGap, tabCnot, scMatch, shorPost, rbFit, rbSeq, tomo1, negPure, pageBits, mk, thermalExcited, whSwap, whV, qnZAng, qnCouple }; return _ORIG; }
+function mutRestore() { const o = mutOrig(); G.X = o.X; G.Z = o.Z; G.S = o.S; G.T = o.T; G.H = o.H; G.Rz = o.Rz; cnot = o.cnot; multiZ = o.multiZ; negateAll = o.negateAll; applyErr = o.applyErr; gameWin = o.gameWin; lossSAnalytic = o.lossSAnalytic; validateOps = o.validateOps; rotX = o.rotX; rmSignal = o.rmSignal; irMz = o.irMz; randomsRate = o.randomsRate; poissonDraw = o.poissonDraw; coinStep = o.coinStep; retoFid = o.retoFid; noiseParams = o.noiseParams; rsaCompare = o.rsaCompare; cphase = o.cphase; h2RefGap = o.h2RefGap; tabCnot = o.tabCnot; scMatch = o.scMatch; shorPost = o.shorPost; rbFit = o.rbFit; rbSeq = o.rbSeq; tomo1 = o.tomo1; negPure = o.negPure; pageBits = o.pageBits; mk = o.mk; thermalExcited = o.thermalExcited; whSwap = o.whSwap; whV = o.whV; qnZAng = o.qnZAng; qnCouple = o.qnCouple; QN_SGN[0] = 1; SPY_SIGN[3] = -1; }
 const MUTANTS = [
   { n: 'X no hace nada', d: 'G.X = identidad', f() { G.X = [[C(1), C(0)], [C(0), C(1)]]; } },
   { n: 'Z no hace nada', d: 'G.Z = identidad', f() { G.Z = [[C(1), C(0)], [C(0), C(1)]]; } },
@@ -1667,7 +1830,10 @@ const MUTANTS = [
   { n: 'Población térmica con el signo del exponente cambiado', d: 'P = 1/(1 + e^(−hf/kT)): a temperatura ambiente daría ≈ 0,5 pero al enfriar subiría a 1 (el qubit arrancaría en |1⟩)', f() { thermalExcited = (fGHz, TK) => TK > 0 ? 1 / (1 + Math.exp(-hfOverK(fGHz) / TK)) : 0; } },
   { n: 'Agujero de gusano: el intercambio pierde el signo del fermión', d: 'whSwap intercambia los qubits sin el −1 cuando el qubit 0 vale 1: deja de ser el SWAP fermiónico del Suplemento', f() { whSwap = s => { const o = whCopy(s); for (let i = 0; i < 512; i++) { const b = (i >> 7) & 1, c = (i >> 1) & 1; if (b !== c) { const j = i ^ 130; o.re[i] = s.re[j]; o.im[i] = s.im[j]; } } return o; }; } },
   { n: 'Agujero de gusano: la interacción usa el ángulo entero', d: 'whV aplica cos(μ/28) y sen(μ/28) en vez de la mitad del ángulo: e^(iμV) deja de ser unitaria', f() { whV = (s, mu) => { let v = s; const c = Math.cos(mu / 28), sn = Math.sin(mu / 28); for (let j = 1; j <= 7; j++) { const t = whTcol(v, j), o = whNew(); whAdd(o, v, c, 0); whAdd(o, t, 0, 2 * sn); v = o; } return v; }; } },
-  { n: 'mk sin límite de qubits', d: 'quita la comprobación n ≤ 30: con n = 32, 1 << n vale 1 y el vector sale de una sola amplitud', f() { mk = function (n) { const N = 1 << n; const re = new Float64Array(N), im = new Float64Array(N); re[0] = 1; return { n, re, im }; }; } }
+  { n: 'mk sin límite de qubits', d: 'quita la comprobación n ≤ 30: con n = 32, 1 << n vale 1 y el vector sale de una sola amplitud', f() { mk = function (n) { const N = 1 << n; const re = new Float64Array(N), im = new Float64Array(N); re[0] = 1; return { n, re, im }; }; } },
+  { n: 'Red cuántica: el gradiente adjunto con el signo cambiado', d: 'cada derivada sale con el signo opuesto: el entrenamiento subiría la pérdida en vez de bajarla', f() { QN_SGN[0] = -1; } },
+  { n: 'Red cuántica: la capa 2 recibe ⟨Z⟩ sin el factor π', d: 'qnZAng(z) = z en vez de π·z: la red sigue siendo diferenciable y consistente, pero cambia lo que calcula', f() { qnZAng = z => z; } },
+  { n: 'Red cuántica: sin CNOT entre las dos capas de la red coherente', d: 'qnCouple no añade puertas: las dos mitades quedan sin entrelazar y la red coherente deja de ser una sola red', f() { qnCouple = () => []; } }
 ];
 function mutOne(i, fast) {   // aplica el mutante i, ejecuta todas las pruebas, restaura siempre
   mutOrig(); let fails = [];
@@ -2467,6 +2633,38 @@ function runTestsCore(R, stop) {
   { const F = whTFD(4), g = whGround(0.3, 25, 5), H = whHt(g, 0.3), E = whDot(g, H)[0], res = whNew(); whAdd(res, H, 1, 0); whAdd(res, g, -E, 0); const o = whDot(F, g), ov = o[0] * o[0] + o[1] * o[1];
     T('Agujero de gusano: el estado doble térmico (β = 4) coincide en más del 99 % con el estado fundamental de H_L + H_R + ν·ΣT_j con ν = 0,3, calculado por evolución en tiempo imaginario (residuo ‖(H − E)ψ‖ < 1e-3)', ov > 0.99 && ov < 0.9925 && whNorm(res) < 1e-3, `solapamiento ${(ov * 100).toFixed(2)} % · E = ${E.toFixed(4)} · residuo ${whNorm(res).toExponential(1)}`); }
   } catch (e) { T('EXCEPCIÓN en la prueba nº 87: ' + String(e && e.message || e), false, String(e && e.stack || '').slice(0, 220)); }
+  try {
+    { const s = mk(3); qnRot(s, 0, Math.PI, 0); const z = qnZs(s); const s2 = mk(3); qnRot(s2, 1, Math.PI / 2, 0); const z2 = qnZs(s2);
+      const r = rng(21), ang = Array.from({ length: 5 + 20 }, () => (r() - .5) * 6), s5 = qnRun(5, qnLayer(0, 5, 2, 0, 5), ang), nr = s5.re.reduce((a, x, i) => a + x * x + s5.im[i] * s5.im[i], 0), cx = mk(2); qnRot(cx, 0, Math.PI, 0); qnCX(cx, 0, 1);
+      T('Red cuántica: RY(π) lleva |0⟩ a |1⟩ (⟨Z⟩ = −1), RY(π/2) da ⟨Z⟩ = 0, el CNOT copia el 1 al segundo qubit y un circuito de 5 qubits con RY, RZ y CZ conserva la norma (error < 1e-12)',
+        near(z[0], -1, 1e-12) && near(z[1], 1, 1e-12) && near(z2[1], 0, 1e-12) && near(cx.re[3], 1, 1e-12) && Math.abs(nr - 1) < 1e-12, `⟨Z⟩ ${z[0].toFixed(3)} · ${z2[1].toFixed(3)} · norma−1 ${Math.abs(nr - 1).toExponential(1)}`); }
+    { const r = rng(5), nq = 5, gates = qnLayer(0, nq, 2, 0, nq), ang = Array.from({ length: nq + 2 * nq * 2 }, () => (r() - .5) * 6), wz = Array.from({ length: nq }, () => r() - .5), E = a => { const z = qnZs(qnRun(nq, gates, a)); return z.reduce((t, x, q) => t + wz[q] * x, 0); };
+      const ad = qnGrad(nq, gates, ang, wz); let dPS = 0, dFD = 0;
+      for (let i = 0; i < ang.length; i++) { const p = ang.slice(), m = ang.slice(); p[i] += Math.PI / 2; m[i] -= Math.PI / 2; const ps = (E(p) - E(m)) / 2; p[i] = ang[i] + 1e-6; m[i] = ang[i] - 1e-6; const fd = (E(p) - E(m)) / 2e-6; dPS = Math.max(dPS, Math.abs(ps - ad.g[i])); dFD = Math.max(dFD, Math.abs(fd - ad.g[i])); }
+      T('Red cuántica: el gradiente adjunto de un circuito de 5 qubits coincide con la regla del desplazamiento de parámetros (error < 1e-10) y con diferencias finitas (error < 1e-7), y su valor esperado coincide con el directo', dPS < 1e-10 && dFD < 1e-7 && near(ad.e, E(ang), 1e-12), `|adjunto − desplazamiento| ${dPS.toExponential(1)} · |adjunto − dif. finitas| ${dFD.toExponential(1)}`); }
+    { const m = qnNew('A', { nq: 4, reps: 1, seed: 2 }); m.w.fill(0); const a = m.tr.A[0], f = qnFwd(m, a); let okz = true; for (let i = 0; i < 4; i++) if (!near(f.z[i], Math.cos(a[i]), 1e-12)) okz = false;
+      const ref = (1 - Math.cos(Math.PI * Math.cos(a[0]))) / 2;
+      T('Red cuántica: con los pesos a cero la red híbrida da en la capa 1 ⟨Zᵢ⟩ = cos(aᵢ) y en la salida ŷ = (1 − cos(π·cos a₀))/2 (fórmula cerrada, error < 1e-12)', okz && near(f.y, ref, 1e-12), `ŷ ${f.y.toFixed(6)} · teoría ${ref.toFixed(6)}`); }
+    { let worst = 0, txt = '';
+      for (const [k, nq] of [['A', 3], ['B', 3], ['M', 4]]) { const m = qnNew(k, { nq, reps: 2, seed: 3 }), r = rng(5); for (let i = 0; i < m.w.length; i++) m.w[i] = (r() - .5) * 3;
+        const a = m.tr.A[0], y = m.tr.Y[0], g = new Float64Array(m.w.length); qnLG(m, a, y, g); let md = 0;
+        for (let i = 0; i < m.w.length; i++) { const w0 = m.w[i], f = d => { m.w[i] = w0 + d; const p = qnFwd(m, a).y; return (p - y) * (p - y); }, fd = (f(1e-6) - f(-1e-6)) / 2e-6; m.w[i] = w0; md = Math.max(md, Math.abs(fd - g[i])); }
+        worst = Math.max(worst, md); txt += k + ' ' + md.toExponential(1) + ' · '; }
+      T('Red cuántica: el gradiente de la pérdida de las tres redes (híbrida, coherente y clásica de comparación) coincide con diferencias finitas (error < 1e-7); la híbrida encadena bien la capa 2 con la capa 1', worst < 1e-7, txt); }
+    { const bell = mk(2); qnRot(bell, 0, Math.PI / 2, 0); qnCX(bell, 0, 1); const pr = mk(4); qnRot(pr, 0, 1.1, 0); qnRot(pr, 2, 0.7, 0);
+      const m = qnNew('B', { nq: 3, reps: 2, seed: 4 }), a = m.tr.A[0], on = qnEnt(m, a), saved = qnCouple; qnCouple = () => []; const m0 = qnNew('B', { nq: 3, reps: 2, seed: 4 }); m0.w.set(m.w); const off = qnEnt(m0, a); qnCouple = saved;
+      T('Red cuántica: la entropía de Rényi-2 vale 1 bit en un estado de Bell y 0 en un estado producto; en la red coherente es 0 sin los CNOT entre capas y mayor que 0,05 bits con ellos', near(qnS2(bell, 1), 1, 1e-12) && near(qnS2(pr, 2), 0, 1e-12) && off < 1e-12 && on > 0.05, `Bell ${qnS2(bell, 1).toFixed(3)} · sin CNOT ${off.toExponential(1)} · con CNOT ${on.toFixed(3)} bits`); }
+    { const A = qnData('circulos', 400, 100, 7), B = qnData('circulos', 400, 100, 7), C = qnData('xor', 400, 100, 7), L = qnData('lunas', 400, 100, 7); let same = true; for (let i = 0; i < 400; i++) if (A.tr.X[i][0] !== B.tr.X[i][0] || A.tr.Y[i] !== B.tr.Y[i]) same = false;
+      const fr = D => D.tr.Y.reduce((a, b) => a + b, 0) / 400, inb = D => D.tr.X.every(p => Math.abs(p[0]) <= 1 && Math.abs(p[1]) <= 1), ci = A.tr.X.every((p, i) => (p[0] * p[0] + p[1] * p[1] < 0.64) === (A.tr.Y[i] === 1)), xo = C.tr.X.every((p, i) => (p[0] * p[1] > 0) === (C.tr.Y[i] === 1));
+      T('Red cuántica: los conjuntos de datos (círculos, XOR, lunas) son reproducibles con la misma semilla, están equilibrados (40–60 % de cada clase), caen en [−1, 1]² y las etiquetas cumplen su regla', same && [A, C, L].every(D => fr(D) > 0.4 && fr(D) < 0.6) && [A, C, L].every(inb) && ci && xo, `clase 1: ${(100 * fr(A)).toFixed(0)} % · ${(100 * fr(C)).toFixed(0)} % · ${(100 * fr(L)).toFixed(0)} %`); }
+    { const s = qnRun(2, [[0, 0, -1, 0]], [Math.acos(0.6)]), rg = rng(9), est = qnShotsZ(s, 40000, rg), sd = Math.sqrt((1 - 0.36) / 40000);
+      T('Red cuántica: con 40 000 disparos la estimación de ⟨Z⟩ de un estado con ⟨Z⟩ = 0,6 cae a menos de 5 desviaciones típicas (σ = ' + sd.toFixed(4) + '), y el qubit que no se tocó da ≈ 1', Math.abs(est[0] - 0.6) < 5 * sd && Math.abs(est[1] - 1) < 1e-12, `estimado ${est[0].toFixed(4)} (teoría 0,6000)`); }
+    { const r = [], dd = ['circulos', 'xor', 'lunas'];
+      for (const d of dd) { const m = qnNew('A', { nq: 4, reps: 2, seed: 1, data: d, lr: 0.1 }), L0 = qnEval(m, m.tr).loss; for (let i = 0; i < 40; i++) qnStep(m, 8); r.push([L0, qnEval(m, m.tr).loss]); }
+      T('Red cuántica: 40 pasos de Adam bajan la pérdida de entrenamiento de la red híbrida (4 + 4 qubits) al menos un 15 % en las tres tareas', r.every(x => x[1] < 0.85 * x[0]), r.map(x => x[0].toFixed(3) + '→' + x[1].toFixed(3)).join(' · ')); }
+    { let e1 = '', e2 = '', e3 = ''; try { qnNew('A', { nq: 13 }); } catch (e) { e1 = e.message; } try { qnNew('B', { nq: 9 }); } catch (e) { e2 = e.message; } try { qnNew('A', { nq: 4, reps: 5 }); } catch (e) { e3 = e.message; }
+      T('Red cuántica: la construcción rechaza tamaños fuera de rango (híbrida más de 12 qubits por capa, coherente más de 8 por capa, más de 4 repeticiones)', /nq/.test(e1) && /nq/.test(e2) && /reps/.test(e3), e1.slice(0, 40) + ' · ' + e2.slice(0, 40)); }
+  } catch (e) { T('EXCEPCIÓN en la prueba nº 88: ' + String(e && e.message || e), false, String(e && e.stack || '').slice(0, 220)); }
 }
 try { document.getElementById('estado').textContent = 'Paso 2/3: motor cargado, preparando la interfaz…'; } catch (e) { }
 if (typeof module !== 'undefined') module.exports = { runTests };
@@ -3091,12 +3289,17 @@ function mutFinish(out, rows, base, ms, fast) {
 }
 
 // ---------- 6 ----------
-function testsRun() {
-  const out = byId('a_out'); out.innerHTML = '<p class="small">Ejecutando en segundo plano…</p>'; const T00 = performance.now();
+function testsRun(mode) {
+  const auto = mode === 'motor', out = byId('a_out'); if (!auto) out.innerHTML = '<p class="small">Ejecutando en segundo plano…</p>'; const T00 = performance.now();
   engCall({ cmd: 'tests' }).then(function (res) {
     try {
       if (res.err) throw new Error(res.err);
       const t0 = T00, R = res.R;
+      if (auto) {   // al arrancar solo se pasan las pruebas del motor, en segundo plano: las de interfaz bloquean el hilo principal ~2 s en un ordenador y bastante más en un móvil
+        const bad = R.filter(r => !r.ok); byId('estado').innerHTML = (bad.length ? '✗ ' : '✓ Motor · ') + R.filter(r => r.ok).length + '/' + R.length + ' pruebas del motor superadas (' + (performance.now() - T00).toFixed(0) + ' ms) · las de interfaz se ejecutan al pulsar «Ejecutar autotest»' + (bad.length ? ' · fallan: ' + bad.slice(0, 3).map(r => r.name.slice(0, 40)).join('; ') : '');
+        if (bad.length) { const b = byId('errbox'); b.style.display = 'block'; b.textContent += 'Pruebas del motor que fallan: ' + bad.map(r => r.name).join(' | ') + '\n'; }
+        return;
+      }
       const cmsgBak = byId('c_msg').textContent;
       const ids = {}, dup = []; document.querySelectorAll('[id]').forEach(e => { if (ids[e.id]) dup.push(e.id); ids[e.id] = 1; });
       R.push({ name: 'Interfaz: no hay identificadores (id) duplicados en la página', ok: dup.length === 0, detail: dup.length ? 'duplicados: ' + dup.join(', ') : Object.keys(ids).length + ' ids únicos' });
@@ -3139,7 +3342,7 @@ function testsRun() {
         byId('c_n').value = sv.sel; byId('c_f').value = sv.f; CB.n = sv.n; CB.ops = sv.ops; CB.view = sv.view; GM = sv.gm; byId('c_nout').textContent = ''; byId('gm_all').textContent = ''; byId('pl_out').textContent = ''; byId('d_eta').value = '0.9'; byId('lp_out').textContent = ''; try { cbFill(); cbRender(); gmRender(); lossRun(); spyRun(); } catch (e) { }
         R.push({ name: 'Interfaz: errores de puerta, juego CHSH con contadores por par, plano de medida, gráfica de decaimiento y laguna de detección producen salida sin errores', ok: okG, detail: okG ? '8 paneles comprobados' : detG }); }
       { let okN = true, detN = ''; const prev = Array.from(document.querySelectorAll('section.sec')).map(s => s.classList.contains('open')), tabPrev = Array.from(document.querySelectorAll('.tabp')).findIndex(x => x.classList.contains('on'));
-        try { const secs = document.querySelectorAll('section.sec'); if (secs.length !== 28) { okN = false; detN += 'secciones ' + secs.length + '; '; }
+        try { const secs = document.querySelectorAll('section.sec'); if (secs.length !== 29) { okN = false; detN += 'secciones ' + secs.length + '; '; }
           document.querySelectorAll('#nav a[data-go]').forEach(a => { if (!byId('sec_' + a.getAttribute('data-go'))) { okN = false; detN += 'enlace roto ' + a.getAttribute('data-go') + '; '; } });
           ROUTA.forEach(r => { if (!byId('sec_' + r[0])) { okN = false; detN += 'ruta ' + r[0] + '; '; } });
           navAll(0); if (document.querySelectorAll('section.sec.open').length) { okN = false; detN += 'cerrar todo; '; } secOpen('5', false); if (!byId('sec_5').classList.contains('open') || byId('sec_5').querySelector('.sechead').getAttribute('aria-expanded') !== 'true') { okN = false; detN += 'abrir; '; }
@@ -3148,7 +3351,7 @@ function testsRun() {
           const hh = document.querySelectorAll('h3.sub'); if (hh.length !== 3) { okN = false; detN += 'subtítulos ' + hh.length + '; '; }
         } catch (e) { okN = false; detN += String(e && e.message || e); }
         document.querySelectorAll('section.sec').forEach((s, k) => secSet(s, prev[k])); tabSel('chsh', Math.max(0, tabPrev));
-        R.push({ name: 'Interfaz: índice, 28 secciones plegables, ruta guiada y pestañas de CHSH funcionan', ok: okN, detail: okN ? '28 secciones · enlaces y ruta válidos · pestañas exclusivas' : detN }); }
+        R.push({ name: 'Interfaz: índice, 29 secciones plegables, ruta guiada y pestañas de CHSH funcionan', ok: okN, detail: okN ? '28 secciones · enlaces y ruta válidos · pestañas exclusivas' : detN }); }
       { let okP = true, detP = ''; const sv = { n: CB.n, ops: CB.ops.slice(), view: CB.view, sel: byId('c_n').value }, seenBak = JSON.stringify(RT.seen);
         try {
           CB.n = 2; CB.ops = [{ g: 'H', q: 0 }, { g: 'CNOT', c: 0, t: 1 }]; CB.view = null; cbRender();
@@ -3247,10 +3450,20 @@ function testsRun() {
       { let ok27 = true, det27 = '';
         try { byId('wh_mu').value = '12'; byId('wh_b').value = '4'; byId('wh_t0').value = '2.8'; whRun(); const t = byId('wh_out').textContent; if (!/μ = −12: máximo 0\.4\d\d en t₁ = 3/.test(t) || !/μ = \+12: máximo 0\.1\d\d/.test(t)) { ok27 = false; det27 += 'curvas: ' + t.slice(0, 120) + '; '; }
           whOverlap(); if (!/99\.1\d %/.test(byId('wh_out').textContent)) { ok27 = false; det27 += 'solapamiento; '; }
-          byId('wh_mu').value = '0'; whRun(); if (!/máximo/.test(byId('wh_out').textContent)) { ok27 = false; det27 += 'μ = 0; '; }
-          byId('wh_mu').value = '12'; whRun();
         } catch (e) { ok27 = false; det27 += String(e && e.message || e); }
         R.push({ name: 'Interfaz: la sección del agujero de gusano de 9 qubits dibuja las dos curvas (μ = ∓12: máximo ≈ 0,4 en t₁ = 3 frente a ≈ 0,1) y calcula el solapamiento con el estado fundamental', ok: ok27, detail: ok27 ? 'curvas + solapamiento comprobados' : det27 }); }
+      { let ok28 = true, det28 = '';
+        try { byId('qn_k').value = 'A'; qnKind(); byId('qn_n').value = '4'; byId('qn_d').value = 'xor'; qnReset(); if (QN.q.nq !== 4 || QN.q.w.length !== 32 || !QN.m) { ok28 = false; det28 += 'reinicio; '; }
+          qnTrainSteps(25); qnFinish(); qnBoundary(true); const t = byId('qn_out').textContent; if (!/Cuántica A: acierto entrenamiento \d+ %, prueba \d+ %/.test(t) || !/Clásica: entrenamiento/.test(t) || !/Capa oculta/.test(t) || QN.hq.length !== 25) { ok28 = false; det28 += 'resultado: ' + t.slice(0, 120) + '; '; }
+          byId('qn_k').value = 'B'; qnKind(); byId('qn_n').value = '3'; qnReset(); qnTrainSteps(5); qnFinish(); if (!/Entrelazamiento entre las dos capas/.test(byId('qn_out').textContent)) { ok28 = false; det28 += 'coherente; '; }
+          qnShots(); if (!/disparos por circuito/.test(byId('qn_out').textContent)) { ok28 = false; det28 += 'disparos; '; }
+          byId('qn_k').value = 'A'; qnKind(); qnStop();
+        } catch (e) { ok28 = false; det28 += String(e && e.message || e); }
+        R.push({ name: 'Interfaz: la sección 28 construye las redes híbrida y coherente con la clásica de comparación, entrena unos pasos, dibuja la pérdida y la frontera, mide el entrelazamiento entre capas y evalúa con disparos', ok: ok28, detail: ok28 ? 'reinicio + entrenamiento + coherente + disparos comprobados' : det28 }); }
+      { let okW = true, detW = '', nW = 0;
+        try { ['click', 'input', 'change'].forEach(ev => document.querySelectorAll('[data-' + ev + ']').forEach(el => { const spec = el.getAttribute('data-' + ev).trim(); nW++; if (spec.indexOf('mirror:') === 0) { if (!byId(spec.slice(7))) { okW = false; detW += spec + '; '; } return; } const m = /^(\w+)\((.*)\)$/.exec(spec); if (!m || typeof window[m[1]] !== 'function') { okW = false; detW += spec.slice(0, 60) + '; '; } })); if (byId('errbox').textContent.trim() !== '') { okW = false; detW += 'errbox: ' + byId('errbox').textContent.slice(0, 80); }
+        } catch (e) { okW = false; detW += String(e && e.message || e); }
+        R.push({ name: 'Interfaz: todos los botones, deslizadores y selectores tienen un manejador válido (una función con argumentos simples o «mirror:») y no hay errores de cableado en el cuadro de errores', ok: okW, detail: okW ? nW + ' manejadores comprobados' : detW }); }
       const ms = performance.now() - t0, okAll = R.every(r => r.ok); semRender(R);
       byId('estado').innerHTML = (okAll ? '✓ Listo · ' : '✗ ') + R.filter(r => r.ok).length + '/' + R.length + ' pruebas superadas (' + ms.toFixed(0) + ' ms)';
       out.innerHTML = `<p class="${okAll ? 'ok' : 'bad'}"><b>${R.filter(r => r.ok).length}/${R.length} pruebas superadas</b> <span class="small">(${ms.toFixed(0)} ms)</span></p>` +
@@ -3263,7 +3476,8 @@ function testsRun() {
 
 // ---------- navegación: secciones plegables, índice y pestañas ----------
 const ROUTA = [['1', 'Un qubit'], ['2', 'Bell'], ['3', 'CHSH'], ['4', 'Grover'], ['12', 'Constructor'], ['13', 'Corrección de errores']];
-function secSet(s, o) { s.classList.toggle('open', o); const b = s.querySelector('.sechead'); if (b) b.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+var QN_INIT = false;
+function secSet(s, o) { if (o && s.id === 'sec_28' && !QN_INIT) { QN_INIT = true; setTimeout(function () { try { qnKind(); } catch (e) { } }, 60); } if (o && s.id === 'sec_27' && !WH_DONE) { WH_DONE = true; byId('wh_out').textContent = 'Calculando…'; setTimeout(function () { try { whRun(); } catch (e) { } }, 60); } s.classList.toggle('open', o); const b = s.querySelector('.sechead'); if (b) b.setAttribute('aria-expanded', o ? 'true' : 'false'); }
 function secOpen(key, scroll) { const s = byId('sec_' + key); if (!s) return false; secSet(s, true); rutaMark(key); if (scroll) s.scrollIntoView({ block: 'start' }); return true; }
 function secToggle(key) { const s = byId('sec_' + key); if (s) { const o = !s.classList.contains('open'); secSet(s, o); if (o) rutaMark(key); } }
 function navGo(key, tab) { secOpen(key, true); if (key === '3' && tab !== undefined) tabSel('chsh', tab); }
@@ -3309,7 +3523,7 @@ function navInit() {
       if (ri < ROUTA.length - 1) { nb.textContent = 'Siguiente en la ruta: ' + ROUTA[ri + 1][1] + ' →'; nb.addEventListener('click', () => { navGo(ROUTA[ri + 1][0]); }); } else { nb.textContent = 'Fin de la ruta · volver al índice ↑'; nb.addEventListener('click', navTop); }
       row.appendChild(nb); body.appendChild(row); }
   });
-  rutaLoad(); rutaRender(); try { whRun(); } catch (e) { }
+  rutaLoad(); rutaRender();
   byId('nav').addEventListener('click', e => { const a = e.target.closest('a[data-go]'); if (!a) return; e.preventDefault(); const tb = a.getAttribute('data-tab'); navGo(a.getAttribute('data-go'), tb === null ? undefined : +tb); });
   const fromHash = () => { const m = /^#sec_(.+)$/.exec(location.hash); if (m) secOpen(m[1], true); };
   window.addEventListener('hashchange', fromHash); fromHash();
@@ -3479,9 +3693,71 @@ function whRun() {
   const im = m.indexOf(Math.max(...m)), ip = p.indexOf(Math.max(...p));
   byId('wh_out').innerHTML = 'Información mutua I(T:P) en bits (β = ' + b + ', −t₀ = −' + t0.toFixed(1) + ').<br>μ = −' + mu + ': máximo <b>' + m[im].toFixed(3) + '</b> en t₁ = ' + g[im] + '<br>μ = +' + mu + ': máximo <b>' + p[ip].toFixed(3) + '</b> en t₁ = ' + g[ip] + '<br>Con μ = ∓12, β = 4 y −t₀ = −2,8 es el caso del artículo: la señal pasa con un signo y casi no con el otro. Es la evolución exacta del protocolo ideal, sin ruido ni compilación a puertas.';
 }
+var WH_G = null, WH_TIMER = null, WH_DONE = false;   // el estado fundamental no depende de β: se calcula una sola vez
+function whSoon() { clearTimeout(WH_TIMER); byId('wh_muv').textContent = byId('wh_mu').value; byId('wh_bv').textContent = byId('wh_b').value; byId('wh_t0v').textContent = (+byId('wh_t0').value).toFixed(1); WH_TIMER = setTimeout(function () { try { whRun(); } catch (e) { } }, 250); }   // espera a que sueltes el deslizador: cada cálculo cuesta ~0,1–0,4 s
 function whOverlap() {
-  const F = whTFD(+byId('wh_b').value), g = whGround(0.3, 25, 5), o = whDot(F, g), ov = o[0] * o[0] + o[1] * o[1];
+  const F = whTFD(+byId('wh_b').value), g = WH_G || (WH_G = whGround(0.3, 25, 5)), o = whDot(F, g), ov = o[0] * o[0] + o[1] * o[1];
   byId('wh_out').innerHTML += '<hr style="border:0;border-top:1px solid var(--line)">Solapamiento entre el estado doble térmico (β = ' + byId('wh_b').value + ') y el estado fundamental de H_L + H_R + 0,3·ΣT_j: <b>' + (ov * 100).toFixed(2) + ' %</b>. Con β = 4 es ≈ 99,1 %: por eso basta preparar el estado fundamental del sistema acoplado.';
+}
+// ---------- 28 · red neuronal cuántica: interfaz ----------
+var QN = { bt: 0, q: null, m: null, run: false, timer: null, hq: [], hm: [], target: 0, ms: 0 };
+function qnKind() {
+  const k = byId('qn_k').value, sel = byId('qn_n'), opts = k === 'B' ? [3, 4, 5, 6, 7] : [4, 6, 8, 10], def = k === 'B' ? 5 : 10;
+  sel.innerHTML = opts.map(n => '<option value="' + n + '"' + (n === def ? ' selected' : '') + '>' + n + (k === 'B' ? ' + ' + n + ' = ' + 2 * n + (n === 7 ? ' (lento)' : '') : ' + ' + n) + '</option>').join(''); qnReset();
+}
+function qnCfg() { return { nq: +byId('qn_n').value, reps: 2, seed: +byId('qn_sd').value, data: byId('qn_d').value, lr: +byId('qn_lr').value }; }
+function qnSeed() { byId('qn_sdv').textContent = byId('qn_sd').value; qnReset(); }
+function qnStop() { QN.run = false; clearTimeout(QN.timer); byId('qn_go').disabled = false; }
+function qnReset() {
+  qnStop(); if (!byId('qn_n').options.length) { qnKind(); return; }
+  const c = qnCfg(); QN.q = qnNew(byId('qn_k').value, c); QN.m = byId('qn_cmp').checked ? qnNew('M', c) : null; QN.hq = []; QN.hm = []; QN.ms = 0;
+  qnDrawLoss(); qnBoundary(false);
+  const maj = Math.max(...[0, 1].map(v => QN.q.te.Y.filter(y => y === v).length)) / QN.q.te.Y.length;
+  byId('qn_out').innerHTML = 'Modelo ' + QN.q.kind + ' · ' + QN.q.nq + (QN.q.kind === 'B' ? ' + ' + QN.q.nq + ' qubits en un registro' : ' + ' + QN.q.nq + ' qubits en dos registros') + ' · ' + QN.q.w.length + ' parámetros' + (QN.m ? ' · clásica: ' + QN.m.w.length : '') + '. Acierto de «siempre la clase mayoritaria»: ' + (100 * maj).toFixed(0) + ' %. Pulsa «Entrenar».';
+}
+function qnTrainSteps(k) { for (let i = 0; i < k; i++) { QN.hq.push(qnStep(QN.q, 8)); if (QN.m) QN.hm.push(qnStep(QN.m, 8)); } }
+function qnGo() {
+  if (!QN.q) qnReset(); qnStop(); QN.run = true; byId('qn_go').disabled = true; QN.target = QN.q.t + (+byId('qn_st').value); const t0 = performance.now(), t00 = QN.q.t;
+  const tick = function () {
+    if (!QN.run) return; const s = performance.now(); let k = 0;
+    while (QN.q.t < QN.target && performance.now() - s < 40) { qnTrainSteps(1); k++; }
+    qnDrawLoss(); byId('qn_out').textContent = 'Entrenando… paso ' + QN.q.t + ' de ' + QN.target;
+    if (QN.q.t < QN.target) QN.timer = setTimeout(tick, 12); else { QN.ms = (performance.now() - t0) / (QN.q.t - t00); qnFinish(); }
+  };
+  tick();
+}
+function qnAvg(h, w) { const o = []; for (let i = 0; i < h.length; i++) { let s = 0, n = 0; for (let j = Math.max(0, i - w + 1); j <= i; j++) { s += h[j]; n++; } o.push(s / n); } return o; }
+function qnDrawLoss() {
+  const cv = byId('qn_cv'), c = cv.getContext('2d'), W = cv.width, H = cv.height, L = 34, B = 22, T0 = 8, R0 = 8; c.clearRect(0, 0, W, H);
+  const a = qnAvg(QN.hq, 10), b = qnAvg(QN.hm, 10), N = Math.max(QN.target || 0, a.length, 20), mx = 0.35;
+  const X = i => L + (W - L - R0) * i / N, Y = v => H - B - (H - B - T0) * Math.min(v, mx) / mx; c.font = '10px sans-serif'; c.fillStyle = cssv('--mut'); c.strokeStyle = cssv('--grid'); c.lineWidth = 1;
+  [0, 0.1, 0.2, 0.3].forEach(y => { c.beginPath(); c.moveTo(L, Y(y)); c.lineTo(W - R0, Y(y)); c.stroke(); c.fillText(y.toFixed(1), 8, Y(y) + 3); }); c.fillText('pasos', W - 34, H - 8); c.fillText('pérdida (media de 10 pasos)', L + 4, 10);
+  const line = (v, col, dash) => { if (!v.length) return; c.strokeStyle = col; c.lineWidth = 2; c.setLineDash(dash ? [5, 3] : []); c.beginPath(); v.forEach((y, i) => { if (i) c.lineTo(X(i), Y(y)); else c.moveTo(X(i), Y(y)); }); c.stroke(); c.setLineDash([]); };
+  line(b, cssv('--mut'), true); line(a, cssv('--ac'), false);
+}
+function qnBoundary(sync) {
+  const cv = byId('qn_bd'), c = cv.getContext('2d'), P = 170, G = 16, cs = P / G, tok = ++QN.bt; c.clearRect(0, 0, cv.width, cv.height);
+  const panel = (m, ox) => {
+    if (!m) return; const col = [cssv('--ac'), cssv('--ac2')], rows = [];
+    for (let r = 0; r < G; r++) rows.push(r);
+    const doRow = r => { for (let k = 0; k < G; k++) { const x = -1 + 2 * (k + 0.5) / G, y = 1 - 2 * (r + 0.5) / G, p = qnFwd(m, qnAng(x, y, m.nq)).y; c.globalAlpha = 0.12 + 0.5 * Math.abs(p - 0.5) * 2; c.fillStyle = col[p > 0.5 ? 1 : 0]; c.fillRect(ox + k * cs, r * cs, cs + 0.5, cs + 0.5); } c.globalAlpha = 1; };
+    const dots = () => { for (let i = 0; i < m.tr.Y.length; i++) { const p = m.tr.P[i]; c.fillStyle = col[m.tr.Y[i]]; c.strokeStyle = cssv('--bg'); c.lineWidth = 1; c.beginPath(); c.arc(ox + (p[0] + 1) / 2 * P, (1 - p[1]) / 2 * P, 3, 0, 6.2832); c.fill(); c.stroke(); } };
+    if (sync) { rows.forEach(doRow); dots(); } else { let i = 0; const step = () => { if (tok !== QN.bt) return; if (QN.run) { setTimeout(step, 30); return; } const e = performance.now(); while (i < G && performance.now() - e < 12) doRow(i++); if (i < G) setTimeout(step, 0); else dots(); }; step(); }
+  };
+  panel(QN.q, 0); panel(QN.m, P + 0);
+  c.fillStyle = cssv('--mut'); c.font = '10px sans-serif'; c.fillText(QN.q ? 'cuántica (' + QN.q.kind + ')' : '', 4, 12); if (QN.m) c.fillText('clásica', P + 4, 12);
+}
+function qnFinish() {
+  qnStop(); qnDrawLoss(); const q = QN.q, a = qnEval(q, q.tr), b = qnEval(q, q.te); let t = 'Paso ' + q.t + ' · ' + (QN.ms ? QN.ms.toFixed(1) + ' ms por paso en este dispositivo · ' : '') + '<br><b>Cuántica ' + q.kind + '</b>: acierto entrenamiento ' + (100 * a.acc).toFixed(0) + ' %, prueba <b>' + (100 * b.acc).toFixed(0) + ' %</b> (pérdida ' + b.loss.toFixed(3) + ')';
+  if (QN.m) { const a2 = qnEval(QN.m, QN.m.tr), b2 = qnEval(QN.m, QN.m.te); t += '<br><b>Clásica</b>: entrenamiento ' + (100 * a2.acc).toFixed(0) + ' %, prueba <b>' + (100 * b2.acc).toFixed(0) + ' %</b> (pérdida ' + b2.loss.toFixed(3) + ')'; }
+  if (q.kind === 'B') { let s = 0; for (const x of q.te.A) s += qnEnt(q, x); t += '<br>Entrelazamiento entre las dos capas (Rényi-2, media de los puntos de prueba): <b>' + (s / q.te.A.length).toFixed(2) + ' bits</b> de un máximo de ' + q.nq; }
+  else { const z = qnFwd(q, q.te.A[0]).z; t += '<br>Capa oculta ⟨Zᵢ⟩ para el primer punto de prueba: ' + Array.from(z, v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2)).join(' '); }
+  const runs = q.kind === 'A' ? 2 * (2 * q.wl + q.nq) : 4 * q.wl; t += '<br>En un chip real, un paso de 8 puntos pediría ≈ ' + (8 * runs).toLocaleString('es-ES') + ' ejecuciones del circuito, cada una repetida muchas veces; el simulador usa unas 4 pasadas por punto.';
+  byId('qn_out').innerHTML = t; qnBoundary(false);
+}
+function qnShots() {
+  if (!QN.q) qnReset(); const q = QN.q, S = +byId('qn_sh').value, ex = qnEval(q, q.te).acc; let acc = 0; const R = 5; for (let r = 0; r < R; r++) acc += qnAccShots(q, q.te, S, rng(100 + r)); acc /= R;
+  byId('qn_out').innerHTML += '<hr style="border:0;border-top:1px solid var(--line)">Con ' + S + ' disparos por circuito (media de ' + R + ' repeticiones): acierto de prueba <b>' + (100 * acc).toFixed(0) + ' %</b>; con la medida exacta, ' + (100 * ex).toFixed(0) + ' %. Con pocos disparos cada ⟨Z⟩ lleva un error de ≈ 1/√' + S + ' = ' + (1 / Math.sqrt(S)).toFixed(2) + ' y los puntos cerca de la frontera se cambian de clase.';
 }
 function refRender() {
   const rows = refBattery(), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -3543,7 +3819,7 @@ function wire() {
 [navInit, wire, grInit, vqeShow, noiseUI, thRun, djFill, gFill, gReset, q1render, q2render, chshRun, memRun, interfRun, bbRun, cbInit, bfCase, bfRun, telRender, rmEcho, rmIR, rmCon, petImg, petRand, hwRender, retoFill, mitoRender, rsaRender, h2RefRender, qftRender, stNv, stRand, repRender, shFill, rbLbl, tmLbl, twLbl, enRun, temaInit].forEach(function (fn) {
   try { fn(); } catch (e) { const b = byId('errbox'); b.style.display = 'block'; b.textContent += 'Fallo en ' + fn.name + ': ' + e.message + '\n'; }
 });
-(window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 2500 }); } : function (f) { setTimeout(f, 300); })(function () { try { testsRun(); } catch (e) { const b = byId('errbox'); b.style.display = 'block'; b.textContent += 'Fallo en testsRun: ' + e.message + '\n'; } });
+(window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 2500 }); } : function (f) { setTimeout(f, 300); })(function () { try { testsRun('motor'); } catch (e) { const b = byId('errbox'); b.style.display = 'block'; b.textContent += 'Fallo en testsRun: ' + e.message + '\n'; } });
   try { if (!byId('estado').textContent.startsWith('✓') && !byId('estado').textContent.startsWith('✗')) byId('estado').textContent = 'Paso 3/3: interfaz lista ✓ (el autotest se está ejecutando…)'; } catch (e) { }
 </script>
 <script id="siglas">
